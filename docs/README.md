@@ -135,6 +135,7 @@ Who someone is online and what they allow: signing in, and giving apps access to
 | Standard | Description |
 |---|---|
 | [OAuth 2.0](identity/oauth-2/README.md) | Permission for an app to use someone's data without their password |
+| [OpenID Connect](identity/openid-connect/README.md) | Signing in to an app with an account from another provider |
 
 ## Industry
 

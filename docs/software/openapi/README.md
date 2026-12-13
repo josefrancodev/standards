@@ -134,7 +134,7 @@ A book may appear in ten operations. Its schema can be written once under `compo
 
 ### Who may call it
 
-A security scheme describes how callers identify themselves. Its `type` is `apiKey`, `http` (which includes passwords and bearer tokens), `mutualTLS`, `oauth2` (for [OAuth 2.0](../../identity/oauth-2/README.md)) or `openIdConnect`. Schemes are defined in `components` and then named in a `security` list, for the whole API or for one operation. An operation's own list replaces the general one.
+A security scheme describes how callers identify themselves. Its `type` is `apiKey`, `http` (which includes passwords and bearer tokens), `mutualTLS`, `oauth2` (for [OAuth 2.0](../../identity/oauth-2/README.md)) or `openIdConnect` (for [OpenID Connect](../../identity/openid-connect/README.md)). Schemes are defined in `components` and then named in a `security` list, for the whole API or for one operation. An operation's own list replaces the general one.
 
 In this list, entries are alternatives, so a caller only has to satisfy one. If a single entry names two schemes, both are needed.
 

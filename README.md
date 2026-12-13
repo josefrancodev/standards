@@ -17,6 +17,7 @@ Each guide helps you decide whether a standard is relevant to you. If the standa
 | Send orders and invoices to other companies | [UBL](docs/commerce/ubl/README.md) |
 | Put places and shapes on a map | [GeoJSON](docs/geography/geojson/README.md) |
 | Connect separate social networks | [ActivityPub](docs/social/activitypub/README.md) |
+| Let people sign in with an existing account | [OpenID Connect](docs/identity/openid-connect/README.md) |
 | List the components in your software | [CycloneDX](docs/software/cyclonedx/README.md) or [SPDX](docs/software/spdx/README.md) |
 
 These are only a few of them. You can also go straight to a domain:
