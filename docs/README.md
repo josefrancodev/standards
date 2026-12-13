@@ -109,6 +109,12 @@ Standards are organized by domain.
 | [MEAD](music/mead/README.md) | Descriptive music data such as mood, theme, genre and tempo |
 | [MusicBrainz](music/musicbrainz/README.md) | Database schema and identifiers for artists, recordings, releases and works |
 
+## People
+
+| Standard | Description |
+|---|---|
+| [vCard](people/vcard/README.md) | Contact details for people and organisations |
+
 ## Software
 
 | Standard | Description |
