@@ -28,3 +28,9 @@ Standards are organized by domain.
 | [DDEX](music/ddex/README.md) | Messages for exchanging music release, rights and sales data between companies |
 | [MEAD](music/mead/README.md) | Descriptive music data such as mood, theme, genre and tempo |
 | [MusicBrainz](music/musicbrainz/README.md) | Database schema and identifiers for artists, recordings, releases and works |
+
+## Software
+
+| Standard | Description |
+|---|---|
+| [OpenAPI](software/openapi/README.md) | Descriptions of HTTP APIs |
