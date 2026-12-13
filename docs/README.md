@@ -8,6 +8,12 @@ Standards are organized by domain.
 |---|---|
 | [EIDR](audiovisual/eidr/README.md) | Permanent identifiers for films, TV programmes and their versions |
 
+## Biology
+
+| Standard | Description |
+|---|---|
+| [Darwin Core](biology/darwin-core/README.md) | Shared terms for records of species, specimens and where they were found |
+
 ## Finance
 
 | Standard | Description |
