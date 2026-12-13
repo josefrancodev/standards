@@ -143,3 +143,9 @@ Standards are organized by domain.
 | [OpenAPI](software/openapi/README.md) | Descriptions of HTTP APIs |
 | [OpenTelemetry semantic conventions](software/opentelemetry-semantic-conventions/README.md) | Shared names for traces, metrics, logs and other telemetry |
 | [SPDX](software/spdx/README.md) | Bill of materials for software and other systems, with a focus on licensing |
+
+## Syndication
+
+| Standard | Description |
+|---|---|
+| [RSS](syndication/rss/README.md) | Feeds of a site's latest items, such as articles and podcasts |
