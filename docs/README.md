@@ -121,6 +121,12 @@ Standards are organized by domain.
 |---|---|
 | [EPUB](publishing/epub/README.md) | File format for digital books and other publications |
 
+## Research
+
+| Standard | Description |
+|---|---|
+| [DataCite Metadata Schema](research/datacite/README.md) | Metadata for citing and finding datasets and other research outputs |
+
 ## Software
 
 | Standard | Description |
