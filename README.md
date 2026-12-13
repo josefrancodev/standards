@@ -59,6 +59,8 @@ classDiagram
 
 A calendar contains events and tasks, and both can have reminders. The guide goes on to explain time zones, repeating events and invitations, then works through a short example.
 
+Some standards also say who sends what, and in which order. Their guides show this as a sequence diagram, as in the [MQTT guide](docs/iot/mqtt/README.md#message-flow).
+
 Very large models, such as FHIR, are only covered in outline.
 
 ## What is included

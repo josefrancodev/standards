@@ -5,7 +5,7 @@ description: Add a published standard to this repository, from choosing its doma
 
 # Add a standard
 
-Each standard gets one file, `docs/<domain>/<standard>/README.md`. It says what the standard is, links to its documentation and, if the standard has a data model, explains that model well enough for a reader to learn the domain from it.
+Each standard gets one file, `docs/<domain>/<standard>/README.md`. It says what the standard is, links to its documentation and, if the standard has a data model, explains that model well enough for a reader to learn the domain from it. If the standard also says who sends what and in which order, the page shows that too.
 
 Work through the steps in order. Steps 1 and 2 can end the process, so create no files until both are settled.
 
@@ -84,9 +84,21 @@ Use this template:
 ### What is left out
 
 <What the section simplifies or leaves out, with links to the documentation.>
+
+## Message flow
+
+<Only if the standard defines an exchange. Who takes part, and what they are trying to do.>
+
+```mermaid
+<The sequence diagram from step 5.>
+```
+
+### <An idea about the exchange, such as "When a message is lost">
+
+<Why the order matters, and what happens when something goes wrong. See step 5.>
 ````
 
-Keep everything above "Data model" to about one screen. That part helps someone decide whether the standard is relevant. "Data model" comes last and can be longer, because it is for readers who want to learn how the domain works. Leave it out if the standard doesn't have a data model.
+Keep everything above "Data model" to about one screen. That part helps someone decide whether the standard is relevant. "Data model" and "Message flow" come last and can be longer, because they are for readers who want to learn how the domain works. Leave out either one if the standard doesn't have it.
 
 Open every link to confirm that it works and shows what you say it does. Prefer the publisher's stable "latest version" address over a dated one. For an RFC, use its `rfc-editor.org/info/` page, which lists updates and replacements.
 
@@ -177,7 +189,35 @@ Show one small, realistic case in the standard's own format, in about 10 to 25 l
 
 End by saying what the diagram and the tour simplify or leave out, and link to the documentation for the main areas that a reader may want next.
 
-## 5. Update the index
+## 5. Explain the message flow
+
+Some standards define a sequence of events as well as data: a handshake, a request and its answer, or a chain of business documents. Add a "Message flow" section if the publisher's own documentation says which messages or requests pass between the parties, and in what order. A format that other systems happen to send doesn't qualify, and neither does a standard that describes other systems' messages, such as OpenAPI. If another standard defines the exchange, link to that one instead. The [MQTT page](../../../docs/iot/mqtt/README.md#message-flow) is a good one to follow.
+
+Say who takes part, then draw the usual case as a Mermaid sequence diagram:
+
+- Show 2 to 4 participants and about 5 to 12 messages.
+- Use the standard's own names for messages and requests.
+- Use solid arrows (`->>`) for messages and requests, and dashed arrows (`-->>`) for replies.
+- Use `alt`, `opt` and `loop` for choices, optional steps and repeats, but only where they teach something.
+- Keep message text short. Avoid `;` in it and write `#` as `#35;`, because Mermaid treats them as syntax.
+
+This example shows the right level of detail:
+
+```mermaid
+sequenceDiagram
+  participant P as Publisher
+  participant S as Server
+  P->>S: PUBLISH (QoS 2)
+  S-->>P: PUBREC
+  P->>S: PUBREL
+  S-->>P: PUBCOMP
+```
+
+Follow it with 1 to 3 short subsections, about 150 to 400 words in total. Explain why the order matters, and what happens when a message is lost, refused or late. Add a second, smaller diagram only when one exchange can't be shown clearly in the first. Reuse the case from the data model's example, so that both sections tell one story. If the standard has no data model, this section can also hold the example and "What is left out".
+
+Say which parts the standard requires and which only show a typical case. Check every message name, reply and order against the documentation. Render the diagram as in step 4. End with what the flow leaves out, with links.
+
+## 6. Update the index
 
 Add the standard to `docs/README.md`. The file starts with a contents list that links to each domain. Each domain then has a heading, a short paragraph and a table with one row per standard. Keep the contents list, domains and rows in alphabetical order.
 
@@ -199,6 +239,6 @@ Also add the new domain to the contents list, with the heading in lowercase as t
 
 The root `README.md` has a line of links to every domain. Add a new domain there too, in alphabetical order: `[People](docs/README.md#people)`. Its table of examples is only a selection, so a new standard doesn't need a row.
 
-## 6. Report
+## 7. Report
 
 Tell the user which domain you chose and why, what shows that the standard is open (with the link), and which files you created. Commit only when asked, with one standard per commit.
