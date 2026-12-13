@@ -4,11 +4,15 @@ Standards are organized by domain.
 
 ## Audiovisual
 
+Films, television and other video, including how works and their versions are identified and described.
+
 | Standard | Description |
 |---|---|
 | [EIDR](audiovisual/eidr/README.md) | Permanent identifiers for films, TV programmes and their versions |
 
 ## Biology
+
+Living things and the evidence of them, from sightings in the wild to specimens in museum collections.
 
 | Standard | Description |
 |---|---|
@@ -16,11 +20,15 @@ Standards are organized by domain.
 
 ## Calendar
 
+Dates and scheduling: what happens when, who is invited and how often it repeats.
+
 | Standard | Description |
 |---|---|
 | [iCalendar](calendar/icalendar/README.md) | Events, tasks and reminders shared between calendar apps |
 
 ## Commerce
+
+Buying and selling between organisations, including the paperwork from order to delivery. Payments and financial markets are under Finance.
 
 | Standard | Description |
 |---|---|
@@ -28,17 +36,23 @@ Standards are organized by domain.
 
 ## Construction
 
+The design, construction and upkeep of buildings and of infrastructure such as bridges and railways.
+
 | Standard | Description |
 |---|---|
 | [IFC](construction/ifc/README.md) | Data model for buildings and infrastructure, shared between design and construction tools |
 
 ## Education
 
+Teaching and training, in schools and at work, and the records of what people have learned.
+
 | Standard | Description |
 |---|---|
 | [xAPI](education/xapi/README.md) | Records of learning activities from courses, apps and simulations |
 
 ## Finance
+
+Payments, trading and financial reporting, mostly between banks, investors, companies and regulators.
 
 | Standard | Description |
 |---|---|
@@ -48,11 +62,15 @@ Standards are organized by domain.
 
 ## Genealogy
 
+Family history: who people's ancestors were, how they were related and which sources show it.
+
 | Standard | Description |
 |---|---|
 | [GEDCOM](genealogy/gedcom/README.md) | File format for exchanging family trees between genealogy programs |
 
 ## Geography
+
+Places on the Earth and their shapes, as used in maps and location data.
 
 | Standard | Description |
 |---|---|
@@ -60,11 +78,15 @@ Standards are organized by domain.
 
 ## Government
 
+The work of public bodies and the data they publish about it, such as how public money is spent. Legislation is under Law.
+
 | Standard | Description |
 |---|---|
 | [Open Contracting Data Standard](government/open-contracting/README.md) | Data about public contracts, from planning to completion |
 
 ## Health
+
+Medical care and the records it produces, shared between hospitals, laboratories, insurers and patients.
 
 | Standard | Description |
 |---|---|
@@ -72,11 +94,15 @@ Standards are organized by domain.
 
 ## Heritage
 
+Objects, sites and events of the past, as documented by museums, archives and libraries. Family history is under Genealogy.
+
 | Standard | Description |
 |---|---|
 | [CIDOC CRM](heritage/cidoc-crm/README.md) | Concepts and relations for describing cultural heritage and its history |
 
 ## Industry
+
+Manufacturing and the machines, components and products involved in it.
 
 | Standard | Description |
 |---|---|
@@ -84,11 +110,15 @@ Standards are organized by domain.
 
 ## IoT
 
+The Internet of Things: sensors and other connected devices, and how they send and receive data.
+
 | Standard | Description |
 |---|---|
 | [MQTT](iot/mqtt/README.md) | Lightweight publish and subscribe messaging for devices and applications |
 
 ## Law
+
+Legislation, court decisions and other legal texts, along with the debates that lead to them.
 
 | Standard | Description |
 |---|---|
@@ -96,12 +126,16 @@ Standards are organized by domain.
 
 ## Meta
 
+Standards that are cross-domain by design, such as general-purpose vocabularies and ways to describe data.
+
 | Standard | Description |
 |---|---|
 | [JSON Schema](meta/json-schema/README.md) | Describes and validates the structure of JSON data |
 | [Schema.org](meta/schema-org/README.md) | General-purpose vocabulary for structured data on the web |
 
 ## Music
+
+Recordings and the works behind them, the artists who make them, and the rights and sales data that the music business exchanges.
 
 | Standard | Description |
 |---|---|
@@ -111,11 +145,15 @@ Standards are organized by domain.
 
 ## People
 
+Information about individuals and how to reach them.
+
 | Standard | Description |
 |---|---|
 | [vCard](people/vcard/README.md) | Contact details for people and organisations |
 
 ## Publishing
+
+Books and other publications, and the formats they are distributed in. Feeds of new content are under Syndication.
 
 | Standard | Description |
 |---|---|
@@ -123,17 +161,23 @@ Standards are organized by domain.
 
 ## Research
 
+Scholarly work and its outputs, such as papers, datasets and software, and how they are cited and found.
+
 | Standard | Description |
 |---|---|
 | [DataCite Metadata Schema](research/datacite/README.md) | Metadata for citing and finding datasets and other research outputs |
 
 ## Social
 
+Social networks: profiles, posts, followers and the exchange of messages between servers.
+
 | Standard | Description |
 |---|---|
 | [ActivityPub](social/activitypub/README.md) | Protocol for connecting separate social networks |
 
 ## Software
+
+How software is described, built, secured and monitored, including its APIs, components and vulnerabilities.
 
 | Standard | Description |
 |---|---|
@@ -146,11 +190,15 @@ Standards are organized by domain.
 
 ## Syndication
 
+Ways for a site to announce new content so that other sites and apps can pick it up.
+
 | Standard | Description |
 |---|---|
 | [RSS](syndication/rss/README.md) | Feeds of a site's latest items, such as articles and podcasts |
 
 ## Transport
+
+Moving people and goods, including the routes, timetables and vehicles involved.
 
 | Standard | Description |
 |---|---|

@@ -135,12 +135,16 @@ Don't send the diagram to a public rendering service without asking. If you can'
 
 ## 5. Update the index
 
-Add the standard to `docs/README.md`. Each domain has a heading and a table with one row per standard. Keep domains and rows in alphabetical order.
+Add the standard to `docs/README.md`. Each domain has a heading, a short paragraph and a table with one row per standard. Keep domains and rows in alphabetical order.
+
+If the domain is new, write its paragraph in one or two sentences. Describe the subject, not the standard you are adding, so that the text stays true as more are added. If it could be confused with another domain, say what belongs in the other one.
 
 Capitalize the domain in the heading the way it is normally written: `People`, `IoT`, `TV`. The folder name stays lowercase.
 
 ```markdown
 ## People
+
+Information about individuals and how to reach them.
 
 | Standard | Description |
 |---|---|
