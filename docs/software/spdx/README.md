@@ -120,7 +120,7 @@ Most licences can be written as a `LicenseExpression`, a short text such as `MIT
 
 ### Vulnerabilities
 
-A `Vulnerability` is an element as well, usually with a [CVE](../cve-record-format/README.md) ID as an `externalIdentifier`. Severity scores and judgements are special relationships that run from the vulnerability to the software. Four of them cover VEX (Vulnerability Exploitability eXchange), which says whether a product is really at risk: affected, not affected, fixed or under investigation. The "not affected" one needs a reason, such as `vulnerableCodeNotInExecutePath`.
+A `Vulnerability` is an element as well, usually with a [CVE](../../security/cve-record-format/README.md) ID as an `externalIdentifier`. Severity scores and judgements are special relationships that run from the vulnerability to the software. Four of them cover VEX (Vulnerability Exploitability eXchange), which says whether a product is really at risk: affected, not affected, fixed or under investigation. The "not affected" one needs a reason, such as `vulnerableCodeNotInExecutePath`.
 
 ### Documents and profiles
 

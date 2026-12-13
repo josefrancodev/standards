@@ -23,7 +23,7 @@ OAuth says what an app may do, but not who the person is. To let people sign in 
 
 Many public APIs use it, such as those of [GitHub](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) and [Google](https://developers.google.com/identity/protocols/oauth2).
 
-OAuth is spread over several documents. [RFC 6750](https://www.rfc-editor.org/info/rfc6750) says how to send a token to an API, and [RFC 7636](https://www.rfc-editor.org/info/rfc7636) adds a protection called PKCE. [OpenAPI](../../software/openapi/README.md) can describe which permissions an API asks for.
+OAuth is spread over several documents. [RFC 6750](https://www.rfc-editor.org/info/rfc6750) says how to send a token to an API, and [RFC 7636](https://www.rfc-editor.org/info/rfc7636) adds a protection called PKCE. [OpenAPI](../../api/openapi/README.md) can describe which permissions an API asks for.
 
 ## Data model
 

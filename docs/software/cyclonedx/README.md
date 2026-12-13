@@ -106,7 +106,7 @@ A part with no dependencies should still have an entry, with nothing in `depends
 
 ### Vulnerabilities and whether they matter
 
-Each `vulnerability` has an `id`, often a [CVE](../cve-record-format/README.md) ID, and `affects` points to the parts concerned. `ratings` can hold several severity scores, because sources don't always agree.
+Each `vulnerability` has an `id`, often a [CVE](../../security/cve-record-format/README.md) ID, and `affects` points to the parts concerned. `ratings` can hold several severity scores, because sources don't always agree.
 
 A product with a vulnerable part isn't always at risk. The faulty function may never be called, for example. Suppliers use `analysis` to say what they found, and this kind of statement is known as VEX (Vulnerability Exploitability eXchange). Its `state` is one of:
 
@@ -155,7 +155,7 @@ This is a complete BOM for a fictional app with one library:
 }
 ```
 
-The product is `harbour-board` 4.1.0, and it needs `example-tide-parser` 2.3.0. The empty entry for `parser` says that the library has no dependencies of its own. The library has a known vulnerability, with a made-up CVE ID. A scanner would report it, but the supplier states that the app never runs the faulty code. The [CVE Record Format page](../cve-record-format/README.md#example) shows the record for this vulnerability, and the [SPDX page](../spdx/README.md#example) describes the same app and library.
+The product is `harbour-board` 4.1.0, and it needs `example-tide-parser` 2.3.0. The empty entry for `parser` says that the library has no dependencies of its own. The library has a known vulnerability, with a made-up CVE ID. A scanner would report it, but the supplier states that the app never runs the faulty code. The [CVE Record Format page](../../security/cve-record-format/README.md#example) shows the record for this vulnerability, and the [SPDX page](../spdx/README.md#example) describes the same app and library.
 
 ### What is left out
 

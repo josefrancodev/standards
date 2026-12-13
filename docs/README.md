@@ -4,6 +4,7 @@ Standards are organized by domain.
 
 ## Contents
 
+- [API](#api)
 - [Audiovisual](#audiovisual)
 - [Biology](#biology)
 - [Calendar](#calendar)
@@ -22,13 +23,24 @@ Standards are organized by domain.
 - [Law](#law)
 - [Meta](#meta)
 - [Music](#music)
+- [Observability](#observability)
 - [People](#people)
 - [Publishing](#publishing)
 - [Research](#research)
+- [Security](#security)
 - [Social](#social)
 - [Software](#software)
 - [Syndication](#syndication)
 - [Transport](#transport)
+
+## API
+
+The interfaces through which programs talk to each other, and how to describe them.
+
+| Standard | Description |
+|---|---|
+| [AsyncAPI](api/asyncapi/README.md) | Descriptions of event-driven and message-based APIs |
+| [OpenAPI](api/openapi/README.md) | Descriptions of HTTP APIs |
 
 ## Audiovisual
 
@@ -180,6 +192,14 @@ Recordings and the works behind them, the artists who make them, and the rights 
 | [MEAD](music/mead/README.md) | Descriptive music data such as mood, theme, genre and tempo |
 | [MusicBrainz](music/musicbrainz/README.md) | Database schema and identifiers for artists, recordings, releases and works |
 
+## Observability
+
+What running software reports about itself, so that people can see how it behaves and find out what went wrong.
+
+| Standard | Description |
+|---|---|
+| [OpenTelemetry semantic conventions](observability/opentelemetry-semantic-conventions/README.md) | Shared names for traces, metrics, logs and other telemetry |
+
 ## People
 
 Information about individuals and how to reach them.
@@ -204,6 +224,14 @@ Scholarly work and its outputs, such as papers, datasets and software, and how t
 |---|---|
 | [DataCite Metadata Schema](research/datacite/README.md) | Metadata for citing and finding datasets and other research outputs |
 
+## Security
+
+Weaknesses in software and other systems, and how people share what they know about them. Signing in and giving access are under Identity.
+
+| Standard | Description |
+|---|---|
+| [CVE Record Format](security/cve-record-format/README.md) | Records of publicly known security vulnerabilities |
+
 ## Social
 
 Social networks: profiles, posts, followers and the exchange of messages between servers.
@@ -214,15 +242,11 @@ Social networks: profiles, posts, followers and the exchange of messages between
 
 ## Software
 
-How software is described, built, secured and monitored, including its APIs, components and vulnerabilities.
+What software is made of: its components, where they came from and how they are licensed. Known vulnerabilities are under Security.
 
 | Standard | Description |
 |---|---|
-| [AsyncAPI](software/asyncapi/README.md) | Descriptions of event-driven and message-based APIs |
-| [CVE Record Format](software/cve-record-format/README.md) | Records of publicly known security vulnerabilities |
 | [CycloneDX](software/cyclonedx/README.md) | Bill of materials for software and other systems, with a focus on security |
-| [OpenAPI](software/openapi/README.md) | Descriptions of HTTP APIs |
-| [OpenTelemetry semantic conventions](software/opentelemetry-semantic-conventions/README.md) | Shared names for traces, metrics, logs and other telemetry |
 | [SPDX](software/spdx/README.md) | Bill of materials for software and other systems, with a focus on licensing |
 
 ## Syndication

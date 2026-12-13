@@ -21,7 +21,7 @@ MQTT doesn't say what a message contains. The content can be in any format, so t
 
 According to [mqtt.org](https://mqtt.org/), it is used in industries such as automotive, manufacturing, telecommunications, and oil and gas. The older version 3.1.1 is also an [ISO and OASIS standard](https://mqtt.org/mqtt-specification/), so check which version your devices and server support.
 
-[AsyncAPI](../../software/asyncapi/README.md) can describe the topics and messages of an application that uses MQTT.
+[AsyncAPI](../../api/asyncapi/README.md) can describe the topics and messages of an application that uses MQTT.
 
 ## Data model
 
