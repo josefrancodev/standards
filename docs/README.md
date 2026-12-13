@@ -12,6 +12,7 @@ Standards are organized by domain.
 
 | Standard | Description |
 |---|---|
+| [FIX](finance/fix/README.md) | Messages for electronic trading, such as orders and trade reports |
 | [ISO 20022](finance/iso-20022/README.md) | Messages for payments, securities and other financial transactions |
 | [XBRL](finance/xbrl/README.md) | Business and financial reports that software can read |
 
