@@ -19,7 +19,7 @@ It only covers the sign-in. Your app still decides what each person may do, and 
 
 ## Context
 
-[Google](https://developers.google.com/identity/openid-connect/openid-connect) and many other providers support it, and the foundation [certifies](https://openid.net/certification/) software that follows it.
+[Google](https://developers.google.com/identity/openid-connect/openid-connect) and many other providers support it, and the foundation [certifies](https://openid.net/certification/) software that follows it. A provider can use [WebAuthn](../webauthn/README.md) to check who is signing in.
 
 The specifications are also published as ISO/IEC standards, such as ISO/IEC 26131:2024 for Core. You don't need to buy those, because the foundation's own are free. [OpenID 2.0](https://openid.net/specs/openid-authentication-2_0.html) is an older standard that works differently, despite the name.
 
