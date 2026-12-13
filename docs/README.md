@@ -37,4 +37,5 @@ Standards are organized by domain.
 | [CVE Record Format](software/cve-record-format/README.md) | Records of publicly known security vulnerabilities |
 | [CycloneDX](software/cyclonedx/README.md) | Bill of materials for software and other systems, with a focus on security |
 | [OpenAPI](software/openapi/README.md) | Descriptions of HTTP APIs |
+| [OpenTelemetry semantic conventions](software/opentelemetry-semantic-conventions/README.md) | Shared names for traces, metrics, logs and other telemetry |
 | [SPDX](software/spdx/README.md) | Bill of materials for software and other systems, with a focus on licensing |
