@@ -21,7 +21,7 @@ It favours breadth over precision. Almost nothing is mandatory and many properti
 
 Website owners publish it and search engines read it. Each consumer supports only part of the vocabulary and sets its own required fields, so check its guide too, such as [Google's](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data).
 
-Schema.org defines the vocabulary, and another standard carries it in the page: [JSON-LD](https://www.w3.org/TR/json-ld/), [Microdata](https://html.spec.whatwg.org/multipage/microdata.html) or [RDFa](https://www.w3.org/TR/rdfa-primer/).
+Schema.org defines the vocabulary, and another standard carries it in the page: [JSON-LD](https://www.w3.org/TR/json-ld/), [Microdata](https://html.spec.whatwg.org/multipage/microdata.html) or [RDFa](https://www.w3.org/TR/rdfa-primer/). JSON-LD and RDFa are ways to write [RDF](../rdf/README.md).
 
 ## Data model
 

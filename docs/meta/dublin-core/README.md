@@ -115,6 +115,6 @@ The section shows about half of the 55 properties. The documentation also has:
 
 - **[All the properties](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/):** more dates and links, and terms for teaching material and for how a collection grows.
 - **The type list:** 12 kinds of resource, such as `Text`, `Sound`, `Dataset` and `PhysicalObject`.
-- **Use in linked data:** the full addresses of the terms and the formal rules for their values.
+- **Use in linked data:** how the terms work in [RDF](../rdf/README.md), with the full addresses of the terms and the formal rules for their values.
 
 A community usually writes down which terms it requires and how to fill them in. DCMI calls this an [application profile](https://www.dublincore.org/specifications/dublin-core/profile-guidelines/).

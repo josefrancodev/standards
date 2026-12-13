@@ -123,7 +123,7 @@ Experts can disagree about who made a bowl. `E13 Attribute Assignment` treats a 
 
 ### Example
 
-This describes a fictional bowl in RDF, written as Turtle, with the names from the official RDF Schema version of the model:
+This describes a fictional bowl in [RDF](../../meta/rdf/README.md), written as Turtle, with the names from the official RDF Schema version of the model:
 
 ```turtle
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
