@@ -15,7 +15,7 @@ Banks and payment systems long used many different formats, some of which left l
 
 Use it to exchange payments, account statements and other financial messages with banks, payment systems and securities services. The free catalogue is enough to implement the messages. The paid documents matter mainly to people who design new ones.
 
-The general schemas aren't enough on their own. Each network publishes its own stricter rules on which fields to use, so get the guidelines for the one you connect to. For company accounts and other reports, use XBRL.
+The general schemas aren't enough on their own. Each network publishes its own stricter rules on which fields to use, so get the guidelines for the one you connect to. For company accounts and other reports, use [XBRL](../xbrl/README.md).
 
 ## Context
 
