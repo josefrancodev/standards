@@ -5,7 +5,7 @@ description: Add a published standard to this repository, from choosing its doma
 
 # Add a standard
 
-Each standard gets one file, `docs/<domain>/<standard>/README.md`. It says what the standard is, links to its documentation and, if the standard has a data model, includes a simplified diagram.
+Each standard gets one file, `docs/<domain>/<standard>/README.md`. It says what the standard is, links to its documentation and, if the standard has a data model, explains that model well enough for a reader to learn the domain from it.
 
 Work through the steps in order. Steps 1 and 2 can end the process, so create no files until both are settled.
 
@@ -67,30 +67,51 @@ Use this template:
 
 ## Data model
 
-<A few sentences to help read the diagram.>
+<A few sentences with the main idea.>
 
 ```mermaid
-<The diagram from step 4.>
+<The overview diagram from step 4.>
 ```
 
-<What the diagram leaves out or simplifies.>
+### <A domain idea, such as "Trips and stop times">
+
+<The guided tour from step 4, with one subsection for each group of entities.>
+
+### Example
+
+<A short sample in the standard's own format, and what it shows.>
+
+### What is left out
+
+<What the section simplifies or leaves out, with links to the documentation.>
 ````
 
-Keep it to about one screen. This is a rough description that helps someone decide whether the standard is relevant, and the documentation covers the rest. Leave out "Data model" if the standard doesn't have one.
+Keep everything above "Data model" to about one screen. That part helps someone decide whether the standard is relevant. "Data model" comes last and can be longer, because it is for readers who want to learn how the domain works. Leave it out if the standard doesn't have a data model.
 
 Open every link to confirm that it works and shows what you say it does. Prefer the publisher's stable "latest version" address over a dated one. For an RFC, use its `rfc-editor.org/info/` page, which lists updates and replacements.
 
-## 4. Draw the data model
+## 4. Explain the data model
 
-Most standards have a data model, even when it is described as a format or vocabulary. If this one does, draw it as a Mermaid class diagram in the README's "Data model" section. GitHub renders Mermaid directly, so there are no image or source files to maintain.
+Most standards have a data model, even when it is described as a format or vocabulary. If this one does, explain it in the README's "Data model" section. Write for someone who doesn't know the domain: after reading it, they should understand what the things in it are, how they relate and why. The [GTFS page](../../../docs/transport/gtfs/README.md) is a good one to follow.
 
-The diagram should let a newcomer grasp the standard in under a minute. It is a sketch of the main ideas, so leave things out freely:
+How much to cover depends on the size of the model:
 
-- Show about 5 to 10 core entities, and fewer if the standard is small.
+- **Small**, such as GeoJSON or RSS: nearly all of it.
+- **Medium**, such as GTFS or iCalendar: every core entity, with the optional areas summarised.
+- **Very large**, with a hundred or more entities, such as FHIR or UBL: the backbone and one typical use. Then list the other areas in a line each, with links to the documentation.
+
+Check every entity, field, value and cardinality against the documentation for the version named on the page.
+
+### Overview diagram
+
+Draw the core of the model as a Mermaid class diagram. GitHub renders Mermaid directly, so there are no image or source files to maintain.
+
+The diagram should let a newcomer grasp the standard in under a minute. It is a sketch of the main ideas, and the tour adds the detail:
+
+- Show about 5 to 12 core entities, and fewer if the standard is small.
 - Give each entity only its 3 to 6 most telling fields.
 - Label relations with plain verbs, or with the standard's own names for them. Add cardinalities if the standard defines them.
 - Keep the standard's own entity and field names, so readers can find them in the documentation. If it doesn't name something, use a plain label and say so below the diagram.
-- Say below the diagram what was left out.
 
 This example shows the right level of detail:
 
@@ -124,14 +145,37 @@ classDiagram
   VTODO "1" --> "*" VALARM : reminds with
 ```
 
-Render it to a temporary folder outside the repository and look at the image. Fix crossing lines, overlapping labels and anything that takes effort to follow. Use a local `mmdc`, or Docker:
+Render every diagram to a temporary folder outside the repository and look at the image. Fix crossing lines, overlapping labels and anything that takes effort to follow. Use a local `mmdc`, or Docker:
 
 ```bash
-sed -n '/^```mermaid/,/^```$/p' README.md | sed '1d;$d' \
+awk '/^```mermaid/{n++; p=(n==1); next} /^```$/{p=0} p' README.md \
   | docker run --rm -i minlag/mermaid-cli -i - -o - -e png > <temp-folder>/data-model.png
 ```
 
-Don't send the diagram to a public rendering service without asking. If you can't render it, say so in the report.
+This renders the first diagram on the page. Change `n==1` to pick another one.
+
+Don't send a diagram to a public rendering service without asking. If you can't render it, say so in the report.
+
+### Guided tour
+
+Follow the diagram with about 3 to 6 subsections, each on a group of related entities. Aim for 400 to 900 words in total, and fewer for a small standard. Name a subsection after the idea in the domain ("Trips and stop times"), not only after the entity.
+
+For each group, cover what helps a newcomer:
+
+- what the thing is in the real world, with a concrete case
+- the fields that matter, and what they mean
+- the common values, when a field has a fixed list that says something about the domain
+- why it is modelled this way, and what people tend to confuse
+
+Use prose, and keep lists for things that really are lists, such as statuses. Don't list every field, as that is the documentation's job. Add a second, smaller diagram only when a group matters and the overview can't show it clearly.
+
+### Example
+
+Show one small, realistic case in the standard's own format, in about 10 to 25 lines. Then trace it through the model in a few sentences. Make the data up yourself, and don't copy or adapt an example from the documentation. Use reserved names and numbers where they exist, such as `example.org`. Check that it parses and, if the publisher has a schema or validator that runs locally, that it is valid. If it is only a fragment, say so.
+
+### What is left out
+
+End by saying what the diagram and the tour simplify or leave out, and link to the documentation for the main areas that a reader may want next.
 
 ## 5. Update the index
 
