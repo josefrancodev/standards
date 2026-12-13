@@ -25,44 +25,121 @@ Address book apps use it: [Google Contacts](https://support.google.com/contacts/
 
 ## Data model
 
-A vCard is a flat list of properties. Every vCard must include `VERSION` and `FN`, the name to display. The numbers in brackets say how many times a property can appear.
+A vCard is a list of properties about one person, organisation, group or place. Most properties can be repeated, because people have several phone numbers and addresses. Each can also carry parameters, which are short notes about it, such as "this is the work number".
 
 ```mermaid
 classDiagram
-  direction LR
+  class GROUP["VCARD of a group"] {
+    KIND: group
+    FN
+  }
   class VCARD {
-    VERSION [1]
-    KIND [0..1]
-    UID [0..1]
+    VERSION
+    KIND
+    UID
+    FN
+    BDAY
+    PHOTO
   }
-  class Identification {
-    FN [1..*]
-    N [0..1]
-    NICKNAME [0..*]
-    PHOTO [0..*]
-    BDAY [0..1]
+  class N {
+    family names
+    given names
+    honorific prefixes
   }
-  class DeliveryAddressing["Delivery addressing"] {
-    ADR [0..*]
+  class ORG {
+    name
+    units
   }
-  class Communications {
-    TEL [0..*]
-    EMAIL [0..*]
-    IMPP [0..*]
-    LANG [0..*]
+  class ADR {
+    street address
+    locality
+    postal code
+    country name
+    TYPE
+    PREF
   }
-  class Organizational {
-    ORG [0..*]
-    TITLE [0..*]
-    ROLE [0..*]
-    MEMBER [0..*]
-    RELATED [0..*]
+  class TEL {
+    number
+    TYPE
+    PREF
+  }
+  class EMAIL {
+    address
+    TYPE
+    PREF
   }
 
-  VCARD -- Identification
-  VCARD -- DeliveryAddressing
-  VCARD -- Communications
-  VCARD -- Organizational
+  GROUP --> "*" VCARD : MEMBER
+  VCARD --> "0..1" N
+  VCARD --> "*" ORG
+  VCARD --> "*" ADR
+  VCARD --> "*" TEL
+  VCARD --> "*" EMAIL
 ```
 
-The boxes around `VCARD` are a simplification. They follow the headings in the specification, but a real vCard has no such groups. `MEMBER` is only allowed when `KIND` is `group`, and can point to the vCards of the group's members. The diagram leaves out the other properties, such as `NOTE`, `URL` and `GEO`, and the parameters that mark a phone number as, say, work or home.
+In a real file there are no nested boxes. `N`, `ORG`, `ADR`, `TEL` and `EMAIL` are properties like the others, drawn apart to show what they hold. The names in lowercase are plain descriptions, and the ones in capitals belong to the standard.
+
+### Who the card is about
+
+`KIND` says what the card describes: an `individual` (the default), an `org`, a `group` or a `location`.
+
+Every card has at least one `FN`, the name to display. `N` holds the same name in parts: family names, given names, additional names, and titles before and after. With the parts, an app can sort contacts by family name. They can't say how the whole name should be written, because the order varies between cultures, so `FN` gives that.
+
+`UID` identifies the person or thing across address books, so that two copies of a card can be matched even if the name has changed. `REV` says when the card was last revised.
+
+### Ways to reach them
+
+`TEL`, `EMAIL` and `ADR` hold phone numbers, email addresses and postal addresses. `IMPP` is for instant messaging, and `LANG` gives the languages to use when contacting them.
+
+Two parameters help to choose between several values. `TYPE` can be `work` or `home`, and for a phone also `cell`, `voice`, `fax` or `text`, among others. `PREF` is a rank from 1 to 100, where 1 is the most preferred.
+
+`ADR` is one value with seven parts, always in the same order and separated by semicolons. An empty part keeps its semicolon. The first two, for the post office box and the flat or suite, should be left empty because apps handle them inconsistently.
+
+### Organisations, groups and relations
+
+`ORG` names the person's employer or other organisation, followed by its units, one level at a time. `TITLE` is their job title and `ROLE` the part they play.
+
+An organisation and a group are different kinds of card. An `org` is a single entity, such as a company or a department. A `group` is a set of others, such as a family or a mailing list, and only a group can have `MEMBER` properties. Each one is a link, for example to the `UID` of another card. Details on a group card belong to the group, so its `EMAIL` could be a shared address.
+
+`RELATED` links a card to another person, with a `TYPE` such as `spouse`, `child`, `colleague` or `emergency`.
+
+### Example
+
+This file has two cards, for a fictional museum worker and her team:
+
+```vcard
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0c2f1e-8a3b-4d67-9c21-7e4b1a90d3f2
+FN:Dr. Tessa Quill
+N:Quill;Tessa;;Dr.;
+BDAY:--0415
+ORG:Example Museum;Conservation
+TITLE:Paper conservator
+TEL;VALUE=uri;TYPE=cell;PREF=1:tel:+44-7700-900142
+TEL;VALUE=uri;TYPE="work,voice":tel:+44-20-7946-0018
+EMAIL;TYPE=work:tessa@example.org
+ADR;TYPE=work:;;12 Quay Street;Exampleton;;EX1 2MP;United Kingdom
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+KIND:group
+FN:Conservation team
+EMAIL:conservation@example.org
+MEMBER:urn:uuid:5f0c2f1e-8a3b-4d67-9c21-7e4b1a90d3f2
+END:VCARD
+```
+
+Tessa's card has no `KIND`, so it is about an individual. Her mobile is the preferred number. Her birthday, `--0415`, is 15 April with no year. The address starts with two empty parts, and has another empty one where the region would go. The team's card points to hers through `MEMBER`, and has an email address of its own.
+
+### What is left out
+
+[RFC 6350](https://www.rfc-editor.org/info/rfc6350) also has:
+
+- **[Other personal details](https://www.rfc-editor.org/rfc/rfc6350#section-6.2):** nicknames, anniversaries and gender.
+- **[Location](https://www.rfc-editor.org/rfc/rfc6350#section-6.5):** coordinates and time zone.
+- **[Notes, links and tags](https://www.rfc-editor.org/rfc/rfc6350#section-6.7):** free text, web addresses, categories and sounds.
+- **[Security](https://www.rfc-editor.org/rfc/rfc6350#section-6.8) and [calendars](https://www.rfc-editor.org/rfc/rfc6350#section-6.9):** public keys, and links to a person's calendar or busy times in [iCalendar](../../calendar/icalendar/README.md) format.
+- **[Synchronisation](https://www.rfc-editor.org/rfc/rfc6350#section-7):** how to merge copies of a card that were edited on different devices.
+
+Later updates add more. [RFC 9554](https://www.rfc-editor.org/info/rfc9554), for example, adds pronouns, social media profiles and more detailed name and address parts.

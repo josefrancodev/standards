@@ -25,47 +25,130 @@ ActivityStreams can be extended through [JSON-LD](https://www.w3.org/TR/json-ld/
 
 ## Data model
 
-The data model comes from ActivityStreams 2.0, and ActivityPub adds the inbox and outbox. Almost everything is an `Object`, such as a note or an image. An `Activity` is something that is done, such as `Create`, `Like` or `Follow`. "Actor" is ActivityPub's term for whoever does it: in ActivityStreams this is a `Person`, `Group`, `Organization`, `Service` or `Application`.
+When you reply to a post, somebody did something to a thing, and other people should hear about it. ActivityPub separates those parts. The person is an actor, the reply is an object, and the act of creating it is an activity. Activities are what travels between servers. The formats come from ActivityStreams 2.0, and ActivityPub adds the inbox, the outbox and the rules for delivery.
 
 ```mermaid
 classDiagram
-  class Object {
+  class Actor {
     id
     type
     name
-    content
-    published
-    to
+    preferredUsername
   }
   class Activity {
+    id
+    type
     actor
     object
-    target
-    result
+    to
+    cc
   }
-  class Actor {
-    preferredUsername
-    inbox
-    outbox
-    followers
-    following
+  class OrderedCollection {
+    totalItems
+    orderedItems
   }
   class Collection {
     totalItems
     items
-    first
   }
-  class OrderedCollection {
-    orderedItems
+  class Object {
+    id
+    type
+    attributedTo
+    inReplyTo
+    content
+    published
   }
 
-  Object <|-- Activity
-  Object <|-- Actor
-  Object <|-- Collection
-  Collection <|-- OrderedCollection
-  Activity --> Actor : actor
+  Actor <-- Activity : actor
   Actor --> "1" OrderedCollection : inbox
   Actor --> "1" OrderedCollection : outbox
+  Actor --> "0..1" Collection : followers
+  Actor --> "0..1" Collection : following
+  Activity --> Object : object
+  OrderedCollection --> "*" Activity : orderedItems
 ```
 
-Messages sent by an actor appear in its `outbox`, and those it receives in its `inbox`. Most properties can be repeated, so only the inbox and outbox have cardinalities. The diagram doesn't draw the link from an activity to its `object`, or from an actor to its `followers` and `following` collections. It also leaves out the specific types of object and activity, and the paging of long collections.
+The specifications treat almost everything as a kind of `Object`. Actors, activities and collections are objects too, so they also have an `id`, a `type`, a `name` and so on. The diagram draws them apart because they play different parts, and "Actor" stands for several types. The followers and following lists can also be an `OrderedCollection`.
+
+### Actors
+
+An actor is an account that can do things. It is usually one of five types: `Person`, `Group`, `Organization`, `Service` or `Application`. An account shared by several people is an actor, and so is an automated one.
+
+The `id` is a web address. Another server can fetch it to get the actor's profile as JSON, which says where to send messages. `preferredUsername` is a short name for display, and isn't guaranteed to be unique.
+
+### Objects and activities
+
+An object is the content: a `Note` for a short post, or an `Article`, `Image`, `Video` or `Event`. `attributedTo` names its author, and `inReplyTo` points to the post that it answers, which is how conversations are linked.
+
+An activity says what someone did. Its `actor` did it, and its `object` is the thing it was done to. These are the common types:
+
+- `Create`, `Update` and `Delete` publish, change and remove an object.
+- `Follow` asks to receive another actor's activities. `Accept` and `Reject` answer it.
+- `Like` shows approval, and `Announce` shares something with your own followers, often called a repost or boost.
+- `Block` stops another actor from interacting with your posts.
+- `Undo` takes back an earlier activity, such as a `Like` or a `Follow`.
+
+The object of an activity can be another activity. To accept a follower, a server sends an `Accept` whose object is the `Follow`. The relationship only counts as made after that, so an account can review each request first.
+
+A `Delete` is a request. Other servers that hold a copy should remove it, but nothing in the protocol can force them to. A deleted object can leave a `Tombstone`, which marks the place where it was.
+
+### Inboxes, outboxes and other collections
+
+Every actor has two lists. The `outbox` holds the activities the actor has published, and the `inbox` holds those received from others. Both must be an `OrderedCollection`, with the newest items first.
+
+Every actor should also have `followers` and `following`, which are lists of actors. An optional `liked` list holds the things that the actor liked. This is easy to confuse with `likes`, which belongs to an object and lists the `Like` activities it has received.
+
+Long collections are split into pages, so a program may have to follow links to read them all.
+
+### Addressing and delivery
+
+Activities are addressed much like email. `to` and `cc` name the recipients, and `bto` and `bcc` do the same privately, so the server removes them before sending. A recipient can be an actor or a collection, such as the author's followers.
+
+There is also a special address for everyone, `https://www.w3.org/ns/activitystreams#Public`. It makes a post public, but nothing is delivered to it. People receive the post because they are addressed in some other way, usually as followers.
+
+To deliver an activity, the sender's server works out the list of actors, looks up the `inbox` of each one and sends the activity there with an HTTP `POST`. If a server hosts many followers, it can offer a `sharedInbox`, and then one copy is enough for all of them.
+
+### Example
+
+In this complete activity, a fictional user called Nour replies to a post by Teo, who is on another server:
+
+```json
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "id": "https://social.example/activities/871",
+  "type": "Create",
+  "actor": "https://social.example/users/nour",
+  "to": ["https://www.w3.org/ns/activitystreams#Public"],
+  "cc": [
+    "https://social.example/users/nour/followers",
+    "https://garden.example/users/teo"
+  ],
+  "object": {
+    "id": "https://social.example/notes/871",
+    "type": "Note",
+    "attributedTo": "https://social.example/users/nour",
+    "inReplyTo": "https://garden.example/notes/305",
+    "content": "<p>Mine only flowered in their second year.</p>",
+    "published": "2026-12-12T18:04:00Z",
+    "to": ["https://www.w3.org/ns/activitystreams#Public"],
+    "cc": [
+      "https://social.example/users/nour/followers",
+      "https://garden.example/users/teo"
+    ]
+  }
+}
+```
+
+The outer part is the `Create` activity, and the `Note` inside it is the reply. `inReplyTo` links it to Teo's post. The reply is public, and `cc` sends it to Nour's followers and to Teo. Nour's server, `social.example`, delivers it to the inboxes of the followers and to Teo's inbox on `garden.example`. The addresses are repeated in the note, so that it keeps its audience when it is read on its own.
+
+### What is left out
+
+The diagram shows only a few of the properties, and doesn't draw the links between objects, such as replies. For more, see:
+
+- **[Vocabulary](https://www.w3.org/TR/activitystreams-vocabulary/):** all the types of [activity](https://www.w3.org/TR/activitystreams-vocabulary/#activity-types) and [object](https://www.w3.org/TR/activitystreams-vocabulary/#object-types), including polls, places and invitations.
+- **[Links and mentions](https://www.w3.org/TR/activitystreams-core/#link):** a property can hold a whole object, its address or a `Link` with extra details.
+- **[Paging](https://www.w3.org/TR/activitystreams-core/#paging):** how long collections are divided.
+- **[Client to server](https://www.w3.org/TR/activitypub/#client-to-server-interactions):** how an app posts to its user's `outbox`.
+- **[Server to server](https://www.w3.org/TR/activitypub/#server-to-server-interactions):** what a server should do when it receives each type of activity.
+- **[Security](https://www.w3.org/TR/activitypub/#security-considerations):** signing in, checking who sent a message and dealing with spam.

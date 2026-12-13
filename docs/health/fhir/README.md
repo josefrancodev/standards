@@ -25,7 +25,7 @@ FHIR carries codes from other systems, such as SNOMED CT for clinical terms and 
 
 ## Data model
 
-The diagram shows 7 of the resources in R5. Most of them point to a `Patient` through `subject`. An `Encounter` is a contact with a healthcare provider, such as a hospital stay, and an `Observation` is a measurement or finding, such as a blood pressure reading.
+FHIR cuts health data into records called resources, each small enough to be exchanged alone: a patient, a visit, a measurement, a prescription. Resources point to each other, and together they describe a person's care. R5 has 157 types of resource. The diagram shows the 7 behind an ordinary visit to a doctor.
 
 ```mermaid
 classDiagram
@@ -34,7 +34,6 @@ classDiagram
     name
     gender
     birthDate
-    managingOrganization
   }
   class Practitioner {
     identifier
@@ -55,9 +54,11 @@ classDiagram
     status
     code
     value[x]
+    effective[x]
   }
   class Condition {
     clinicalStatus
+    verificationStatus
     code
     onset[x]
   }
@@ -66,14 +67,100 @@ classDiagram
     intent
     medication
     authoredOn
+    dosageInstruction
   }
 
   Observation --> "0..1" Encounter : encounter
   Condition --> "0..1" Encounter : encounter
-  Encounter --> "0..1" Organization : serviceProvider
-  Encounter --> "0..1" Patient : subject
-  MedicationRequest --> "1" Patient : subject
+  MedicationRequest --> "0..1" Encounter : encounter
+  MedicationRequest --> "0..*" Condition : reason
   MedicationRequest --> "0..1" Practitioner : requester
+  Encounter --> "0..*" Practitioner : participant.actor
+  Encounter --> "0..1" Patient : subject
+  Encounter --> "0..1" Organization : serviceProvider
 ```
 
-The `[x]` in a name means that the field accepts several kinds of value. To keep the diagram readable, it leaves out some links, including those from `Observation` and `Condition` to their `subject`. Many links also accept other resources: a `subject` can be a `Group`, for example. R4 uses some different names, such as `period` instead of `actualPeriod`.
+The arrows are fields that hold a reference, and the numbers say how many the field can have. `Observation`, `Condition` and `MedicationRequest` also have their own `subject`, left out to keep the diagram readable. The `[x]` in a name means that the field accepts several types of value, and the type becomes part of the name in real data, as in `valueQuantity`.
+
+### Resources and references
+
+Each resource has an `id` on the server that holds it. The server's address, the type of resource and the `id` together make its web address, such as `https://example.org/fhir/Patient/ana`. A reference is usually that address, or just `Patient/ana` within the same server.
+
+The `id` is easy to confuse with `identifier`. An `identifier` is a number from the real world, such as a hospital record number or a national health number. A patient keeps it when their record is copied to another server, while the `id` may change.
+
+References go one way. An observation names its visit, but the visit has no list of observations. To find them, an app searches for the observations that point to that visit. New results can then be added without editing the visit.
+
+### People and organisations
+
+A `Patient` is whoever receives care, and it can also be an animal. It holds administrative details, such as names, birth date and contacts. Allergies, illnesses and test results are separate resources that point to it.
+
+A `Practitioner` is a person involved in providing care as part of their job, such as a doctor, nurse or pharmacist. An `Organization` can be a hospital, one of its departments or an insurer. Because a doctor may work in two hospitals, the link between the two is a resource of its own, `PractitionerRole`, which says what the person does and where.
+
+### The visit
+
+An `Encounter` is a contact between a patient and those who care for them. A ten-minute consultation, a video call and a two-week hospital stay are all encounters, and `class` tells them apart. Its `status` follows the visit: `planned`, `in-progress` and `completed` are the usual path, and `cancelled` means that it ended before it began.
+
+An encounter isn't a booking. The slot in the diary is an `Appointment`. The encounter records the contact itself, and gives the observations, diagnoses and prescriptions made during it something in common to point to.
+
+### Findings and diagnoses
+
+An `Observation` is one thing that was measured or noted, such as a temperature, a laboratory result or whether someone smokes. Its `code` says what was measured, and its value says what was found. A blood pressure reading is a single observation with two `component` parts, because the upper and lower figures belong together. The `status` matters when reading results: `preliminary` values may still change, `final` ones are complete, and `amended` ones were changed afterwards.
+
+A `Condition` is a diagnosis or another problem that needs attention. A temperature of 38.6 °C is an observation, while influenza, the doctor's conclusion, is a condition. A condition has two separate statuses. `clinicalStatus` says how the illness stands (`active`, `remission`, `resolved`), and `verificationStatus` says how sure anyone is (`provisional`, `confirmed`, `refuted`).
+
+Names for tests and illnesses vary between hospitals and languages. So a `code` is normally a `CodeableConcept`, which can carry codes from shared lists such as LOINC or SNOMED CT along with plain text for people to read.
+
+### Prescriptions
+
+A `MedicationRequest` is the instruction to give a medicine to a patient. `intent` separates a `proposal` or `plan` from an `order`, which is the actual authorisation. `reason` can point to the condition being treated, and `dosageInstruction` says how to take the medicine.
+
+Prescribing a medicine doesn't mean that the patient took it, so FHIR records each step separately. `MedicationDispense` is the pharmacy handing it over, `MedicationAdministration` is someone taking or being given a dose, and `MedicationStatement` is a report that the patient takes it.
+
+### Example
+
+This is a visit with a temperature, a diagnosis and a prescription, in FHIR's JSON format. A `Bundle` is a container for sending several resources together.
+
+```json
+{
+  "resourceType": "Bundle", "type": "collection",
+  "entry": [
+    { "fullUrl": "https://example.org/fhir/Encounter/visit1", "resource": {
+      "resourceType": "Encounter", "id": "visit1", "status": "completed",
+      "subject": { "reference": "Patient/ana" },
+      "actualPeriod": { "start": "2026-11-03T09:10:00Z", "end": "2026-11-03T09:25:00Z" } } },
+    { "fullUrl": "https://example.org/fhir/Observation/temp1", "resource": {
+      "resourceType": "Observation", "id": "temp1", "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs" }] }],
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8310-5" }], "text": "Body temperature" },
+      "subject": { "reference": "Patient/ana" }, "encounter": { "reference": "Encounter/visit1" },
+      "effectiveDateTime": "2026-11-03T09:15:00Z",
+      "valueQuantity": { "value": 38.6, "unit": "°C", "system": "http://unitsofmeasure.org", "code": "Cel" } } },
+    { "fullUrl": "https://example.org/fhir/Condition/flu1", "resource": {
+      "resourceType": "Condition", "id": "flu1",
+      "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }] },
+      "code": { "text": "Influenza" },
+      "subject": { "reference": "Patient/ana" }, "encounter": { "reference": "Encounter/visit1" } } },
+    { "fullUrl": "https://example.org/fhir/MedicationRequest/rx1", "resource": {
+      "resourceType": "MedicationRequest", "id": "rx1", "status": "active", "intent": "order",
+      "medication": { "concept": { "text": "Paracetamol 500 mg tablets" } },
+      "subject": { "reference": "Patient/ana" }, "encounter": { "reference": "Encounter/visit1" },
+      "reason": [{ "reference": { "reference": "Condition/flu1" } }] } }
+  ]
+}
+```
+
+All four resources refer to the same patient, `Patient/ana`, whose own record isn't included. The other three also refer to `Encounter/visit1`, which is how an app knows that they belong to one visit. The temperature has a LOINC code and a unit code, so software can compare it with readings from elsewhere. The diagnosis and the medicine only have text, which is allowed but harder for software to use. The prescription gives the influenza as its `reason`.
+
+### What is left out
+
+Most references accept more types than the diagram shows. A `subject` can be a `Group`, for example, and a `requester` can be an `Organization`. R4, the version that the United States programme uses, has some different names, such as `period` instead of `actualPeriod`. The other areas are:
+
+- **[Clinical summary](https://hl7.org/fhir/clinicalsummary-module.html):** allergies, procedures, care plans and family history.
+- **[Diagnostics](https://hl7.org/fhir/diagnostics-module.html):** laboratory and imaging reports, samples and genetic data. A `DiagnosticReport` groups the observations of one set of tests.
+- **[Medications](https://hl7.org/fhir/medications-module.html):** the steps after the prescription, and vaccinations.
+- **[Administration](https://hl7.org/fhir/administration-module.html):** places, devices, services and longer periods of care.
+- **[Workflow](https://hl7.org/fhir/workflow-module.html):** appointments, tasks and requests for tests or services.
+- **[Financial](https://hl7.org/fhir/financial-module.html):** insurance cover, claims and bills.
+- **[Terminology](https://hl7.org/fhir/terminology-module.html):** how codes and lists of codes are defined.
+- **[Exchange](https://hl7.org/fhir/exchange-module.html):** the web API, messages and documents.
+- **[Extensions](https://hl7.org/fhir/extensibility.html) and [profiles](https://hl7.org/fhir/profiling.html):** how countries and projects add fields or make them stricter.

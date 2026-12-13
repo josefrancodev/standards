@@ -31,7 +31,7 @@ Related standards:
 
 ## Data model
 
-An `AssetAdministrationShell` identifies one asset and refers to its `Submodel`s, each covering one aspect of it. A submodel holds `SubmodelElement`s: single values, files, operations that can be called, or collections of further elements. A `semanticId` says what an element means, for example by pointing to a `ConceptDescription`.
+A shell is the digital counterpart of one asset. It says which asset it stands for and refers to submodels, each describing one aspect of it, such as its nameplate or its operating data. A submodel holds the actual values, and each value can say what it means by pointing to a shared definition.
 
 ```mermaid
 classDiagram
@@ -93,10 +93,87 @@ classDiagram
   SubmodelElement <|-- SubmodelElementCollection
 ```
 
-The specification sets cardinalities only for the end an arrow points to, so the other end is left blank. The diagram simplifies a few things:
+The specification sets cardinalities only for the end an arrow points to, so the other end is left blank. Shared fields such as `id` and `semanticId` are shown directly on each class, but come from abstract parents such as `Identifiable` and `HasSemantics`.
 
-- Shared fields such as `id` and `semanticId` are shown directly on each class, but come from abstract parents such as `Identifiable` and `HasSemantics`. `Property` and `File` also have an intermediate parent, `DataElement`.
-- A shell refers to its submodels, while a submodel contains its elements. The `value` of a collection holds any number of further `SubmodelElement`s.
-- A `semanticId` can also point to an outside dictionary such as ECLASS.
+### The shell and its asset
 
-It leaves out the other element types, such as `SubmodelElementList`, `Range` and `Entity`, along with the API, security and file format parts.
+An asset is anything of value to an organisation: a pump, a whole production line, a batch of steel or a piece of software. The shell and the asset are different things with different identifiers. `id` identifies the shell, and `globalAssetId` identifies the pump. `specificAssetId` holds the names that companies already use, such as a serial number or a customer's part number. An asset needs at least one of the two kinds, because a new one may not have a global identifier yet.
+
+`assetKind` says what sort of thing is being described. The two main kinds are `Type`, a product model such as "pump P200", and `Instance`, one physical pump with its own serial number. The difference decides what information belongs where. The maximum pressure is the same for every P200, so it fits the type. The operating hours belong to one pump. The other kinds are `Batch`, `Role` and `NotApplicable`.
+
+An instance names its model in `assetType`. Its shell can also use `derivedFrom` to point to the shell of the model, so that updates from the manufacturer can be passed on.
+
+### Submodels
+
+A submodel covers one aspect of the asset. A pump might have one for its nameplate, one for its documents and one for its operating data. Keeping them apart lets different people maintain them and lets a company share one without the others.
+
+This is why a submodel has its own `id`, and why the shell holds references to submodels and doesn't contain them. The manufacturer could look after the nameplate while the operator keeps the maintenance records.
+
+`kind` is either `Instance`, for real data, or `Template`, for a pattern that others fill in. This is a different use of "instance" from the one for assets: a product type can have submodels of kind `Instance`, with real data about the model.
+
+### Submodel elements
+
+The content of a submodel is made of submodel elements. Each has an `idShort`, a short name such as `FlowRate` that is unique among its neighbours. The common types are:
+
+- `Property`: a single value, with its data type in `valueType`
+- `MultiLanguageProperty`: a text in several languages
+- `Range`: a minimum and a maximum (still marked as experimental)
+- `File` and `Blob`: a document, as a path to the file or as the content itself
+- `SubmodelElementCollection`: a group of different elements, like a form with named fields
+- `SubmodelElementList`: a series of elements of the same type
+- `Operation`: a function that can be called, such as "start self-test"
+- `Entity`: a component, used to list the parts of a machine
+
+Collections and lists can be nested. A document, for instance, is a collection with a title, a version and a file. All the documents of the pump form a list of such collections.
+
+### What the values mean
+
+One manufacturer may call a value `FlowRate` and another `Durchfluss`. A person can guess that they are the same, but software can't. The `semanticId` solves this by pointing to a definition, so two properties with the same `semanticId` mean the same thing whatever their names are.
+
+The definition can be in an outside dictionary, such as ECLASS, or in a `ConceptDescription` sent along with the data. A concept description normally holds the preferred name, the definition and the unit of measure. A property has no unit field of its own, so a bare `12.5` can only be read correctly through its definition. `isCaseOf` links a concept description to the outside definition on which it is based.
+
+### References
+
+A `Reference` is a list of keys, and it comes in two types. A `ModelReference` leads to something in an AAS, such as a submodel or, with several keys, one property inside it. An `ExternalReference` leads to something outside, such as a dictionary entry. The identifiers often look like web addresses, but they don't have to open a page.
+
+### Example
+
+This is a small but complete file in the JSON format, for a fictional pump. JSON uses the plural for fields that hold lists, such as `submodels` for `submodel`.
+
+```json
+{
+  "assetAdministrationShells": [{
+    "modelType": "AssetAdministrationShell",
+    "id": "https://example.org/aas/pump-0042",
+    "assetInformation": {
+      "assetKind": "Instance",
+      "globalAssetId": "https://example.org/assets/pump-0042",
+      "assetType": "https://example.org/assets/pump-model-p200"
+    },
+    "submodels": [{ "type": "ModelReference", "keys": [{ "type": "Submodel", "value": "https://example.org/submodels/pump-0042/operation" }] }]
+  }],
+  "submodels": [{
+    "modelType": "Submodel",
+    "id": "https://example.org/submodels/pump-0042/operation",
+    "idShort": "OperatingData",
+    "submodelElements": [
+      { "modelType": "Property", "idShort": "FlowRate", "valueType": "xs:decimal", "value": "12.5",
+        "semanticId": { "type": "ExternalReference", "keys": [{ "type": "GlobalReference", "value": "https://example.org/dictionary/volume-flow-rate" }] } },
+      { "modelType": "File", "idShort": "Manual", "contentType": "application/pdf", "value": "https://example.org/docs/p200-manual.pdf" }
+    ]
+  }]
+}
+```
+
+The shell represents `pump-0042`, one physical pump of the model `pump-model-p200`. Its only submodel is linked by a reference whose key repeats the submodel's `id`. The submodel has two elements: a flow rate of 12.5 and the address of the manual. The `semanticId` points to an entry in an outside dictionary, where a reader would find the definition and the unit. The dictionary here is invented. Real data would use an existing one or include a concept description.
+
+### What is left out
+
+The diagram omits `DataElement`, the parent that `Property` and `File` share, and most of the element types. The [metamodel](https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/index.html) and its companion parts also cover:
+
+- **[Other submodel elements](https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/submodel-elements.html):** relationships between elements, capabilities, and events, which are still experimental.
+- **[Qualifiers and versions](https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/common.html):** extra statements about an element, and administrative details such as a version number.
+- **[Definitions based on IEC 61360](https://industrialdigitaltwin.io/aas-specifications/IDTA-01003-a/v3.1.1/index.html):** the fields used to describe a concept, including its unit.
+- **[API](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2.1/index.html):** how software finds, reads and changes shells and submodels.
+- **[Security](https://industrialdigitaltwin.io/aas-specifications/IDTA-01004/v3.1/index.html):** rules for who can see or change what.
+- **[AASX file format](https://industrialdigitaltwin.io/aas-specifications/IDTA-01005/v3.2/index.html):** a package that carries shells together with their documents.

@@ -25,11 +25,10 @@ According to [mqtt.org](https://mqtt.org/), it is used in industries such as aut
 
 ## Data model
 
-MQTT defines the packets that travel over a connection. The boxes below are the concepts behind those packets, and their fields come from the packets that clients send. A client connects to the server, which keeps a session for it. The session holds the client's subscriptions, and each one has a topic filter, which can use wildcards to match several topics.
+MQTT defines the packets that travel between a client and a server. Behind those packets is a small set of concepts. A client has a session on the server, the session holds its subscriptions, and each subscription picks out the messages that the client wants to receive. Publishers and subscribers never connect to each other.
 
 ```mermaid
 classDiagram
-  direction LR
   class Client {
     Client Identifier
     User Name
@@ -58,13 +57,94 @@ classDiagram
     Will Delay Interval
   }
 
-  Client --> Session : has
+  Client --> "1" Session : has
+  Client --> "0..*" ApplicationMessage : publishes
   Session "1" --> "0..*" Subscription : contains
-  Session --> WillMessage : may store
-  Subscription --> ApplicationMessage : matches
+  Session --> "0..1" WillMessage : may store
+  Subscription --> "0..*" ApplicationMessage : matches
   WillMessage --|> ApplicationMessage : is a kind of
 ```
 
-The will message is one that the server publishes on the client's behalf if the connection ends unexpectedly. `RETAIN` asks the server to keep a message for future subscribers.
+The concepts and fields have the standard's own names. The relation labels are descriptions, and the cardinalities are read from its text. The server is left out because it takes part in everything: it accepts the messages and keeps the sessions.
 
-The relation labels are descriptions, not names from the standard. The diagram leaves out the server itself, the packets that confirm delivery, and shared subscriptions, which let several sessions divide the messages between them.
+### Clients, the server and sessions
+
+A client is any program or device that connects, such as a sensor, a phone app or a database writer. The same client can publish and subscribe. The server, often called a broker, stands in the middle. Each client connects with a `Client Identifier` that is unique on that server. If a second connection arrives with an identifier already in use, the server closes the first one.
+
+A session is what the server remembers about a client: its subscriptions, and the messages that still have to reach it. It is separate from the network connection because connections drop. The `Session Expiry Interval` is the number of seconds that the session survives after a disconnection. At `0` it ends with the connection. At `3600`, a device that loses its signal for ten minutes finds its subscriptions still there, along with the QoS 1 and QoS 2 messages that arrived in the meantime. A client that wants to begin afresh sets a flag called `Clean Start` when it connects.
+
+`Keep Alive` is a promise to send something at least every so many seconds, even if it is only a ping. When the server hears nothing for one and a half times that period, it treats the connection as lost.
+
+### Topics and subscriptions
+
+Every message has a `Topic Name`, a piece of text such as `farm/greenhouse-7/temperature`. The slashes divide it into levels. Topics don't need to be created first: a client just publishes to one.
+
+A subscription has a `Topic Filter`, which can be an exact topic or a pattern:
+
+- `+` stands for one whole level, so `farm/+/temperature` matches the temperature of every greenhouse
+- `#` stands for any number of levels and must come last, so `farm/greenhouse-7/#` matches everything from that greenhouse
+
+Wildcards only work in filters, so a message always goes to one exact topic. A filter that begins with a wildcard skips topics that start with `$`, which servers may keep for their own purposes.
+
+With `No Local`, a client doesn't receive the messages that it published itself.
+
+### Messages and retained messages
+
+An application message is the data being sent. The `Payload` can be any bytes, and the optional `Content Type` is a hint about their format. MQTT passes both on without checking them.
+
+Normally, the server forgets a message once it has been delivered to the current subscribers. A client that subscribes a minute later would have to wait for the next one. With `RETAIN` set, the server keeps the last retained message for each topic, and sends it to new subscribers straight away. This suits a state, such as "the door is open". It is a single value per topic, so it can't be used as a history. Publishing a retained message with an empty payload deletes the stored one. A subscriber can use `Retain Handling` to say that it doesn't want these stored messages.
+
+### Delivery guarantees
+
+`QoS` (Quality of Service) says how hard each side tries to deliver a message:
+
+- `0`, at most once: the message is sent and nobody confirms it, so it can be lost
+- `1`, at least once: the receiver confirms it with a `PUBACK` packet, and the message can arrive twice
+- `2`, exactly once: an exchange of four packets prevents both loss and duplicates
+
+A temperature sent every few seconds can use `0`, since the next reading replaces a lost one. A command to open a valve by 10% more needs `2`, because it must not run twice.
+
+The guarantee covers one hop at a time, from publisher to server or from server to subscriber. Each subscription has a `Maximum QoS`, and the server delivers with the lower of that and the message's own level. A message published with QoS 2 can therefore reach one subscriber with QoS 2 and another with QoS 0.
+
+### The will message
+
+A device that loses power can't announce that it has gone. To cover this, a client can leave a will message with the server when it connects. If the connection ends without a normal `DISCONNECT`, the server publishes the will on the client's behalf. The `Will Delay Interval` makes it wait, though never beyond the end of the session. If the client reconnects to its session in time, the will isn't sent, so a short interruption doesn't raise a false alarm.
+
+### Example
+
+MQTT is a binary protocol, so this is a plain-text trace of the packets in our own notation. Only the main fields are shown.
+
+```text
+greenhouse-7 -> server   CONNECT    Client Identifier=greenhouse-7  Clean Start=1  Keep Alive=60
+                                    Will Topic=farm/greenhouse-7/status  Will Payload=offline  Will QoS=1  Will Retain=1
+greenhouse-7 <- server   CONNACK    Reason Code=0x00 (Success)
+greenhouse-7 -> server   PUBLISH    Topic Name=farm/greenhouse-7/status  QoS=1  RETAIN=1  Packet Identifier=1  Payload=online
+greenhouse-7 <- server   PUBACK     Packet Identifier=1
+
+dashboard    -> server   CONNECT    Client Identifier=dashboard  Clean Start=1  Keep Alive=60
+dashboard    <- server   CONNACK    Reason Code=0x00 (Success)
+dashboard    -> server   SUBSCRIBE  Packet Identifier=1  Topic Filter=farm/greenhouse-7/#  Maximum QoS=1
+dashboard    <- server   SUBACK     Packet Identifier=1  Reason Code=0x01 (Granted QoS 1)
+dashboard    <- server   PUBLISH    Topic Name=farm/greenhouse-7/status  QoS=1  RETAIN=1  Packet Identifier=1  Payload=online
+dashboard    -> server   PUBACK     Packet Identifier=1
+
+greenhouse-7 -> server   PUBLISH    Topic Name=farm/greenhouse-7/temperature  QoS=0  RETAIN=0  Payload=21.5
+dashboard    <- server   PUBLISH    Topic Name=farm/greenhouse-7/temperature  QoS=0  RETAIN=0  Payload=21.5
+
+             (greenhouse-7 loses power and its connection ends)
+dashboard    <- server   PUBLISH    Topic Name=farm/greenhouse-7/status  QoS=1  RETAIN=0  Packet Identifier=2  Payload=offline
+dashboard    -> server   PUBACK     Packet Identifier=2
+```
+
+The greenhouse controller leaves its will as it connects, then publishes `online` as a retained message. The dashboard connects later and still learns the status at once. `RETAIN=1` tells it that this is a stored message. The temperature uses QoS 0, so it has no `Packet Identifier` and no `PUBACK`. When the controller loses power, it can't close the connection, so the server may only notice when the 60 seconds of `Keep Alive` have passed one and a half times. It then publishes the will. This copy reaches the dashboard with `RETAIN=0` because it is new, while the server also stores it for anyone who subscribes later.
+
+### What is left out
+
+The trace uses 6 of the 15 [packet types](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901022). The specification also describes:
+
+- **[Shared subscriptions](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901250):** several sessions divide the matching messages between them, to share the work.
+- **[Properties](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901027):** optional extras on packets, such as an expiry time for a message or your own name and value pairs.
+- **[Request and response](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901252):** a message can name the topic on which it expects an answer.
+- **[Flow control](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901251):** a limit on how many unconfirmed messages can be under way.
+- **[Enhanced authentication](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901256) and [security](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901261):** ways to log in beyond a user name and password, and advice on protecting the traffic.
+- **[The four-packet exchange](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901237)** behind QoS 2.
