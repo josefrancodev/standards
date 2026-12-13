@@ -88,6 +88,12 @@ Standards are organized by domain.
 |---|---|
 | [MQTT](iot/mqtt/README.md) | Lightweight publish and subscribe messaging for devices and applications |
 
+## Law
+
+| Standard | Description |
+|---|---|
+| [Akoma Ntoso](law/akoma-ntoso/README.md) | Legal and parliamentary documents such as acts, bills and judgments |
+
 ## Meta
 
 | Standard | Description |
