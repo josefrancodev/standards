@@ -135,7 +135,7 @@ Don't send the diagram to a public rendering service without asking. If you can'
 
 ## 5. Update the index
 
-Add the standard to `docs/README.md`. Each domain has a heading, a short paragraph and a table with one row per standard. Keep domains and rows in alphabetical order.
+Add the standard to `docs/README.md`. The file starts with a contents list that links to each domain. Each domain then has a heading, a short paragraph and a table with one row per standard. Keep the contents list, domains and rows in alphabetical order.
 
 If the domain is new, write its paragraph in one or two sentences. Describe the subject, not the standard you are adding, so that the text stays true as more are added. If it could be confused with another domain, say what belongs in the other one.
 
@@ -150,6 +150,8 @@ Information about individuals and how to reach them.
 |---|---|
 | [vCard](people/vcard/README.md) | Contact details for people and organisations |
 ```
+
+Also add the new domain to the contents list, with the heading in lowercase as the link target: `- [People](#people)`. The list only has domains, so a standard in an existing domain doesn't change it.
 
 ## 6. Report
 

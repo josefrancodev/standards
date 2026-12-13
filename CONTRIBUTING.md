@@ -15,7 +15,7 @@ Check the [list of standards](docs/README.md) to see whether it is already there
 2. Create `docs/<domain>/<standard>/README.md`, with the standard's common short name in kebab-case as the folder name.
 3. Write the page using the template in the [add-standard skill](.claude/skills/add-standard/SKILL.md#3-write-the-readme). Use your own words, and don't copy text, tables or schemas from the specification.
 4. If the standard has a data model, draw it as a Mermaid class diagram with about 5 to 10 entities, or fewer if the standard is small.
-5. Add a row to [docs/README.md](docs/README.md), keeping domains and standards in alphabetical order. If the domain is new, add its heading and a short paragraph that says what it covers.
+5. Add a row to [docs/README.md](docs/README.md), keeping domains and standards in alphabetical order. If the domain is new, add its heading, a short paragraph that says what it covers and a link in the contents list.
 
 Before you open a pull request, check that every link works and that the diagram renders on GitHub.
 
