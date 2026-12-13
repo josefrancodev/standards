@@ -21,7 +21,7 @@ It is general by design and doesn't replace the detailed metadata of a particula
 
 Organisations that register DOIs with DataCite use it to describe what they register.
 
-The documentation includes a mapping to [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/), and records can refer to people and organisations by outside identifiers, such as ORCID and ROR.
+The documentation includes a mapping to [Dublin Core](../../meta/dublin-core/README.md), and records can refer to people and organisations by outside identifiers, such as ORCID and ROR.
 
 ## Data model
 

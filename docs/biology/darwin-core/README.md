@@ -21,7 +21,7 @@ It defines terms and gives guidance on using them, and it doesn't require one fi
 
 Most data shared with the Global Biodiversity Information Facility (GBIF) arrives in a [Darwin Core archive](https://training.gbif.org/en/intro-to-gbif/gbif-mediated-data), a package of [text files](https://dwc.tdwg.org/text/) that use these terms. In 2026, TDWG added the [Darwin Core Data Package](https://dwc.tdwg.org/dp/), a newer format with separate, linked tables for events, specimens, identifications and so on.
 
-The vocabulary also borrows terms from [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/). [ABCD](https://abcd.tdwg.org/) is a more detailed, highly structured standard for the same kind of data.
+The vocabulary also borrows terms from [Dublin Core](../../meta/dublin-core/README.md). [ABCD](https://abcd.tdwg.org/) is a more detailed, highly structured standard for the same kind of data.
 
 ## Data model
 

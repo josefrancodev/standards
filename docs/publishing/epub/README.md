@@ -21,7 +21,7 @@ It describes one publication as a file. It isn't a catalogue format for exchangi
 
 Publishers use it to deliver ebooks, and reading apps such as Apple Books, Google Play Books and Kobo [support it](https://msi.dublincore.org/standards/epub).
 
-The content uses ordinary web standards, and the basic details, such as title and language, use Dublin Core elements. Two companion specifications cover [reading systems](https://www.w3.org/TR/epub-rs-33/) and [accessibility](https://www.w3.org/TR/epub-a11y-11/). [EPUBCheck](https://www.w3.org/publishing/epubcheck/) tests whether a file is valid.
+The content uses ordinary web standards, and the basic details, such as title and language, use [Dublin Core](../../meta/dublin-core/README.md) elements. Two companion specifications cover [reading systems](https://www.w3.org/TR/epub-rs-33/) and [accessibility](https://www.w3.org/TR/epub-a11y-11/). [EPUBCheck](https://www.w3.org/publishing/epubcheck/) tests whether a file is valid.
 
 ## Data model
 

@@ -180,6 +180,7 @@ Standards that are cross-domain by design, such as general-purpose vocabularies 
 
 | Standard | Description |
 |---|---|
+| [Dublin Core](meta/dublin-core/README.md) | Basic terms for describing any resource, such as title, creator and date |
 | [JSON Schema](meta/json-schema/README.md) | Describes and validates the structure of JSON data |
 | [Schema.org](meta/schema-org/README.md) | General-purpose vocabulary for structured data on the web |
 
