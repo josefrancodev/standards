@@ -13,7 +13,7 @@ Without a shared description, anyone who uses an API has to rely on hand-written
 
 ## When to use it
 
-Use it for HTTP APIs, whether you design the description first or generate it from existing code.
+Use it for [HTTP](../../web/http/README.md) APIs, whether you design the description first or generate it from existing code.
 
 It describes requests and their responses. For APIs built on events or message queues, use [AsyncAPI](../asyncapi/README.md). It also has no place in GraphQL or gRPC, which define their own schema languages.
 

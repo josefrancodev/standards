@@ -167,7 +167,7 @@ Most references accept more types than the diagram shows. A `subject` can be a `
 
 ## Message flow
 
-FHIR defines several ways to exchange resources. The most common is its web API, in which an app sends HTTP requests to a server. Here, a doctor's app reads the results of the visit, adds the prescription and later changes it.
+FHIR defines several ways to exchange resources. The most common is its web API, in which an app sends [HTTP](../../web/http/README.md) requests to a server. Here, a doctor's app reads the results of the visit, adds the prescription and later changes it.
 
 ```mermaid
 sequenceDiagram

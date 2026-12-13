@@ -32,6 +32,7 @@ Standards are organized by domain.
 - [Software](#software)
 - [Syndication](#syndication)
 - [Transport](#transport)
+- [Web](#web)
 
 ## API
 
@@ -264,3 +265,11 @@ Moving people and goods, including the routes, timetables and vehicles involved.
 | Standard | Description |
 |---|---|
 | [GTFS Schedule](transport/gtfs/README.md) | Public transport timetables, routes and stops |
+
+## Web
+
+How browsers, websites and servers work together. Descriptions of APIs are under API.
+
+| Standard | Description |
+|---|---|
+| [HTTP](web/http/README.md) | Requests and responses between clients, such as browsers, and servers |

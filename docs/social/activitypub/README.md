@@ -107,7 +107,7 @@ Activities are addressed much like email. `to` and `cc` name the recipients, and
 
 There is also a special address for everyone, `https://www.w3.org/ns/activitystreams#Public`. It makes a post public, but nothing is delivered to it. People receive the post because they are addressed in some other way, usually as followers.
 
-To deliver an activity, the sender's server works out the list of actors, looks up the `inbox` of each one and sends the activity there with an HTTP `POST`. If a server hosts many followers, it can offer a `sharedInbox`, and then one copy is enough for all of them.
+To deliver an activity, the sender's server works out the list of actors, looks up the `inbox` of each one and sends the activity there with an [HTTP](../../web/http/README.md) `POST`. If a server hosts many followers, it can offer a `sharedInbox`, and then one copy is enough for all of them.
 
 ### Example
 
