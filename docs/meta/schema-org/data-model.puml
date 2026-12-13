@@ -1,0 +1,78 @@
+@startuml
+title Schema.org: simplified data model
+
+hide circle
+hide empty members
+
+class Thing {
+  name
+  description
+  url
+  identifier
+  image
+}
+
+class CreativeWork {
+  datePublished
+  inLanguage
+  license
+}
+
+class Person {
+  givenName
+  familyName
+  birthDate
+  jobTitle
+}
+
+class Organization {
+  legalName
+  address
+  logo
+}
+
+class Event {
+  startDate
+  endDate
+}
+
+class Place {
+  address
+  geo
+}
+
+class Product {
+  sku
+  gtin
+  brand
+}
+
+class Offer {
+  price
+  priceCurrency
+  availability
+}
+
+Thing <|-- CreativeWork
+Thing <|-- Event
+Thing <|-- Product
+
+CreativeWork --> Person : author
+Event --> Person : performer
+Event --> Place : location
+Product --> Offer : offers
+Person --> Organization : worksFor
+Offer --> Organization : seller
+
+note as Notes
+  Every type here inherits from Thing.
+  To limit lines, only three of those
+  links are drawn.
+
+  Properties are optional and can repeat,
+  so no cardinalities are shown.
+
+  Left out: 800+ other types, and other
+  value types that these links accept.
+end note
+@enduml
