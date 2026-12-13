@@ -32,6 +32,12 @@ Standards are organized by domain.
 |---|---|
 | [IFC](construction/ifc/README.md) | Data model for buildings and infrastructure, shared between design and construction tools |
 
+## Education
+
+| Standard | Description |
+|---|---|
+| [xAPI](education/xapi/README.md) | Records of learning activities from courses, apps and simulations |
+
 ## Finance
 
 | Standard | Description |
