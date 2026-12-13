@@ -9,7 +9,7 @@ A protocol that lets separate social networks work together, so that people on o
 
 ## Purpose
 
-On many social networks, you can only reach people who have an account with the same company. ActivityPub works more like email: each person has an account on a server of their choice, and the servers pass messages to one another.
+On many social networks, you can only reach people who have an account with the same company. ActivityPub works more like [email](../../messaging/email/README.md): each person has an account on a server of their choice, and the servers pass messages to one another.
 
 ## When to use it
 

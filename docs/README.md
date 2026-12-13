@@ -21,6 +21,7 @@ Standards are organized by domain.
 - [Industry](#industry)
 - [IoT](#iot)
 - [Law](#law)
+- [Messaging](#messaging)
 - [Meta](#meta)
 - [Music](#music)
 - [Observability](#observability)
@@ -174,6 +175,14 @@ Legislation, court decisions and other legal texts, along with the debates that 
 | Standard | Description |
 |---|---|
 | [Akoma Ntoso](law/akoma-ntoso/README.md) | Legal and parliamentary documents such as acts, bills and judgments |
+
+## Messaging
+
+Messages between people, and the systems that deliver them. Messages between devices are under IoT, and social networks are under Social.
+
+| Standard | Description |
+|---|---|
+| [Email](messaging/email/README.md) | The format of email messages and how servers deliver them |
 
 ## Meta
 
