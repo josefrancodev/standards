@@ -1,25 +1,68 @@
 # Standards
 
-Short descriptions of published standards from different domains, such as finance, health, music and software. Each one helps you decide whether a standard is relevant to you and explains the main ideas in its data model, then links to the official documentation for the rest.
+Plain-language guides to open standards in domains such as health, finance, music and software.
 
-[Browse the standards by domain](docs/README.md)
+Each guide helps you decide whether a standard is relevant to you. If the standard has a data model, the guide also explains it with a diagram and a short example, so you can learn how the domain works.
 
-## What each page covers
+**[Browse all the standards](docs/README.md)**
 
-The first part of a page takes about a screen. It starts with links to the documentation, the publisher, the version described and the licence terms. Then it explains what problem the standard solves, when to use it, who uses it and how it relates to other standards.
+## Find a standard
 
-If the standard has a data model, the rest of the page explains it, so that you can learn about the domain too. It has a simplified diagram, a tour of the main parts and a short example. For example, the [iCalendar](docs/calendar/icalendar/README.md) page shows how calendars, events and reminders fit together. Very large models are only covered in outline.
+| If you want to... | Read about |
+|---|---|
+| Add events to people's calendars | [iCalendar](docs/calendar/icalendar/README.md) |
+| Publish public transport timetables | [GTFS Schedule](docs/transport/gtfs/README.md) |
+| Exchange health records between systems | [FHIR](docs/health/fhir/README.md) |
+| Describe artists, recordings and releases | [MusicBrainz](docs/music/musicbrainz/README.md) |
+| Send orders and invoices to other companies | [UBL](docs/commerce/ubl/README.md) |
+| Put places and shapes on a map | [GeoJSON](docs/geography/geojson/README.md) |
+| Connect separate social networks | [ActivityPub](docs/social/activitypub/README.md) |
+| List the components in your software | [CycloneDX](docs/software/cyclonedx/README.md) or [SPDX](docs/software/spdx/README.md) |
 
-The pages are summaries in our own words. If one disagrees with the publisher's documentation, trust the documentation.
+These are only a few of them. You can also go straight to a domain:
 
-## Which standards are included
+[Audiovisual](docs/README.md#audiovisual) · [Biology](docs/README.md#biology) · [Calendar](docs/README.md#calendar) · [Commerce](docs/README.md#commerce) · [Construction](docs/README.md#construction) · [Education](docs/README.md#education) · [Finance](docs/README.md#finance) · [Genealogy](docs/README.md#genealogy) · [Geography](docs/README.md#geography) · [Government](docs/README.md#government) · [Health](docs/README.md#health) · [Heritage](docs/README.md#heritage) · [Industry](docs/README.md#industry) · [IoT](docs/README.md#iot) · [Law](docs/README.md#law) · [Meta](docs/README.md#meta) · [Music](docs/README.md#music) · [People](docs/README.md#people) · [Publishing](docs/README.md#publishing) · [Research](docs/README.md#research) · [Social](docs/README.md#social) · [Software](docs/README.md#software) · [Syndication](docs/README.md#syndication) · [Transport](docs/README.md#transport)
 
-A standard must be free to read and free to implement, including commercially. This leaves out standards that are only available behind a paywall, as many from ISO and IEC are.
+## What a guide looks like
 
-## Contributing
+The first screen covers the basics: what problem the standard solves, when to use it and who uses it, with links to the official documentation and licence terms.
 
-New standards and corrections are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+The rest is a tour of the data model. This is a simplified part of the diagram from the [iCalendar guide](docs/calendar/icalendar/README.md):
 
-## License
+```mermaid
+classDiagram
+  class VCALENDAR {
+    VERSION
+    PRODID
+  }
+  class VEVENT {
+    SUMMARY
+    DTSTART
+    DTEND
+    RRULE
+  }
+  class VTODO {
+    SUMMARY
+    DUE
+    STATUS
+  }
+  class VALARM {
+    ACTION
+    TRIGGER
+  }
 
-© 2026 José Franco. Licensed under [CC BY 4.0](LICENSE). This covers the descriptions, diagrams and examples in this repository. Each standard has its own terms, linked from its page.
+  VCALENDAR --> "*" VEVENT : contains
+  VCALENDAR --> "*" VTODO : contains
+  VEVENT --> "*" VALARM : contains
+  VTODO --> "*" VALARM : contains
+```
+
+A calendar contains events and tasks, and both can have reminders. The guide goes on to explain time zones, repeating events and invitations, then works through a short example.
+
+Very large models, such as FHIR, are only covered in outline.
+
+## What is included
+
+Every standard here is free to read and free to implement, including commercially. This leaves out standards that are only available behind a paywall, as many from ISO and IEC are.
+
+The guides are summaries in our own words. If one disagrees with the publisher's documentation, trust the documentation.

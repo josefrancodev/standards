@@ -197,6 +197,8 @@ Information about individuals and how to reach them.
 
 Also add the new domain to the contents list, with the heading in lowercase as the link target: `- [People](#people)`. The list only has domains, so a standard in an existing domain doesn't change it.
 
+The root `README.md` has a line of links to every domain. Add a new domain there too, in alphabetical order: `[People](docs/README.md#people)`. Its table of examples is only a selection, so a new standard doesn't need a row.
+
 ## 6. Report
 
 Tell the user which domain you chose and why, what shows that the standard is open (with the link), and which files you created. Commit only when asked, with one standard per commit.
