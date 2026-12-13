@@ -5,13 +5,7 @@ description: Add a published standard to this repository, from choosing its doma
 
 # Add a standard
 
-Each standard gets its own folder:
-
-```
-docs/<domain>/<standard>/
-├── README.md         what the standard is, with links to its documentation
-└── data-model.puml   simplified diagram, if the standard has a data model
-```
+Each standard gets one file, `docs/<domain>/<standard>/README.md`. It says what the standard is, links to its documentation and, if the standard has a data model, includes a simplified diagram.
 
 Work through the steps in order. Steps 1 and 2 can end the process, so create no files until both are settled.
 
@@ -49,7 +43,7 @@ Link to the standard and describe it in your own words. Never copy its text, tab
 
 Use this template:
 
-```markdown
+````markdown
 # <Name>
 
 <One or two sentences: what it is.>
@@ -73,8 +67,14 @@ Use this template:
 
 ## Data model
 
-<A few sentences to help read the diagram, linking to [data-model.puml](data-model.puml).>
+<A few sentences to help read the diagram.>
+
+```mermaid
+<The diagram from step 4.>
 ```
+
+<What the diagram leaves out or simplifies.>
+````
 
 Keep it to about one screen. This is a rough description that helps someone decide whether the standard is relevant, and the documentation covers the rest. Leave out "Data model" if the standard doesn't have one.
 
@@ -82,69 +82,56 @@ Open every link to confirm that it works and shows what you say it does. Prefer 
 
 ## 4. Draw the data model
 
-Most standards have a data model, even when it is described as a format or vocabulary. If this one does, create `data-model.puml`.
+Most standards have a data model, even when it is described as a format or vocabulary. If this one does, draw it as a Mermaid class diagram in the README's "Data model" section. GitHub renders Mermaid directly, so there are no image or source files to maintain.
 
 The diagram should let a newcomer grasp the standard in under a minute. It is a sketch of the main ideas, so leave things out freely:
 
 - Show about 5 to 10 core entities, and fewer if the standard is small.
 - Give each entity only its 3 to 6 most telling fields.
-- Label relations with plain verbs, and add cardinalities.
-- Keep the standard's own entity and field names, so readers can find them in the documentation. If it doesn't name something, use a plain label and say so in the note.
-- Add a note saying what was left out.
+- Label relations with plain verbs, or with the standard's own names for them. Add cardinalities if the standard defines them.
+- Keep the standard's own entity and field names, so readers can find them in the documentation. If it doesn't name something, use a plain label and say so below the diagram.
+- Say below the diagram what was left out.
 
 This example shows the right level of detail:
 
-```plantuml
-@startuml
-title iCalendar: simplified data model
+```mermaid
+classDiagram
+  class VCALENDAR {
+    PRODID
+    VERSION
+  }
+  class VEVENT {
+    UID
+    SUMMARY
+    DTSTART
+    DTEND
+    RRULE
+  }
+  class VTODO {
+    UID
+    SUMMARY
+    DUE
+    STATUS
+  }
+  class VALARM {
+    ACTION
+    TRIGGER
+  }
 
-hide circle
-hide empty members
-
-class VCALENDAR {
-  PRODID
-  VERSION
-}
-
-class VEVENT {
-  UID
-  SUMMARY
-  DTSTART
-  DTEND
-  RRULE
-}
-
-class VTODO {
-  UID
-  SUMMARY
-  DUE
-  STATUS
-}
-
-class VALARM {
-  ACTION
-  TRIGGER
-}
-
-VCALENDAR "1" --> "*" VEVENT : contains
-VCALENDAR "1" --> "*" VTODO : contains
-VEVENT "1" --> "*" VALARM : reminds with
-VTODO "1" --> "*" VALARM : reminds with
-
-note as Omitted
-  Left out: journals, free/busy
-  and time zone definitions.
-end note
-@enduml
+  VCALENDAR "1" --> "*" VEVENT : contains
+  VCALENDAR "1" --> "*" VTODO : contains
+  VEVENT "1" --> "*" VALARM : reminds with
+  VTODO "1" --> "*" VALARM : reminds with
 ```
 
-Render it to a temporary folder outside the repository and look at the image. Fix crossing lines, overlapping labels and anything that takes effort to follow. Use a local `plantuml`, or Docker:
+Render it to a temporary folder outside the repository and look at the image. Fix crossing lines, overlapping labels and anything that takes effort to follow. Use a local `mmdc`, or Docker:
 
 ```bash
-docker run --rm -i plantuml/plantuml -tpng -pipe < data-model.puml > <temp-folder>/data-model.png
+sed -n '/^```mermaid/,/^```$/p' README.md | sed '1d;$d' \
+  | docker run --rm -i minlag/mermaid-cli -i - -o - -e png > <temp-folder>/data-model.png
 ```
 
-Don't send the diagram to the public PlantUML server without asking. If you can't render it, say so in the report.
+Don't send the diagram to a public rendering service without asking. If you can't render it, say so in the report.
 
 ## 5. Update the index
 
