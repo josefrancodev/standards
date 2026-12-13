@@ -15,7 +15,7 @@ Without a shared description, anyone who uses an API has to rely on hand-written
 
 Use it for HTTP APIs, whether you design the description first or generate it from existing code.
 
-It describes requests and their responses. For APIs built on events or message queues, use AsyncAPI. It also has no place in GraphQL or gRPC, which define their own schema languages.
+It describes requests and their responses. For APIs built on events or message queues, use [AsyncAPI](../asyncapi/README.md). It also has no place in GraphQL or gRPC, which define their own schema languages.
 
 ## Context
 

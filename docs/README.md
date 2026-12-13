@@ -33,4 +33,5 @@ Standards are organized by domain.
 
 | Standard | Description |
 |---|---|
+| [AsyncAPI](software/asyncapi/README.md) | Descriptions of event-driven and message-based APIs |
 | [OpenAPI](software/openapi/README.md) | Descriptions of HTTP APIs |

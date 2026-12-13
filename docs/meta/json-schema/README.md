@@ -19,7 +19,7 @@ It checks the structure of one document. It is a poor fit for rules that depend 
 
 ## Context
 
-Validators and other [tools](https://json-schema.org/tools) exist for most programming languages. [OpenAPI](../../software/openapi/README.md) and AsyncAPI both use it to describe the data in an API, with their own extensions.
+Validators and other [tools](https://json-schema.org/tools) exist for most programming languages. [OpenAPI](../../software/openapi/README.md) and [AsyncAPI](../../software/asyncapi/README.md) both use it to describe the data in an API, with their own extensions.
 
 Despite the name "draft", it is in wide production use. It has been published as a series of IETF Internet-Drafts, but is not a finished IETF standard. Versions differ, and older ones such as Draft 7 are still common, so state yours with `$schema`.
 
