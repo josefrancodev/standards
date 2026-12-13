@@ -20,6 +20,12 @@ Standards are organized by domain.
 |---|---|
 | [iCalendar](calendar/icalendar/README.md) | Events, tasks and reminders shared between calendar apps |
 
+## Commerce
+
+| Standard | Description |
+|---|---|
+| [UBL](commerce/ubl/README.md) | Business documents such as orders, invoices and delivery notes |
+
 ## Finance
 
 | Standard | Description |
