@@ -174,6 +174,39 @@ The diagram omits `DataElement`, the parent that `Property` and `File` share, an
 - **[Other submodel elements](https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/submodel-elements.html):** relationships between elements, capabilities, and events, which are still experimental.
 - **[Qualifiers and versions](https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/common.html):** extra statements about an element, and administrative details such as a version number.
 - **[Definitions based on IEC 61360](https://industrialdigitaltwin.io/aas-specifications/IDTA-01003-a/v3.1.1/index.html):** the fields used to describe a concept, including its unit.
-- **[API](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2.1/index.html):** how software finds, reads and changes shells and submodels.
+- **[API](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2.1/index.html):** the requests for changing and searching shells and submodels. The message flow below shows how to find and read them.
 - **[Security](https://industrialdigitaltwin.io/aas-specifications/IDTA-01004/v3.1/index.html):** rules for who can see or change what.
 - **[AASX file format](https://industrialdigitaltwin.io/aas-specifications/IDTA-01005/v3.2/index.html):** a package that carries shells together with their documents.
+
+## Message flow
+
+Shells and submodels can be spread over the servers of many companies. The [API part](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2.1/index.html) of the standard therefore describes how to get from an asset to its data in three steps. Here, a maintenance app has scanned the code on the pump and wants its operating data.
+
+```mermaid
+sequenceDiagram
+  participant A as Maintenance app
+  participant D as Discovery service
+  participant R as AAS registry
+  participant S as Submodel repository
+  A->>D: GET /lookup/shells?assetIds=...
+  D-->>A: ids of the shells for this asset
+  A->>R: GET /shell-descriptors/{shell id}
+  R-->>A: descriptor with the submodels' addresses
+  Note over A: picks the operating data
+  A->>S: GET /submodels/{submodel id}
+  S-->>A: Submodel OperatingData
+```
+
+Each service answers one question. Discovery says which shells belong to an asset, the registry says where they are, and the repository holds the content. A company can then move its data to another server by updating the registry, without changing the code on the pump.
+
+### What the registry knows
+
+The registry doesn't hold the data. It returns a descriptor, a short entry with the addresses to use. The app looks at the `semanticId` of each submodel to find the one it needs, and calls the address that it was given.
+
+In the diagram, the registry lists the submodels directly. It can also give only the address of the shell. The app then reads the shell, gets the `id`s of its submodels, and looks up their addresses in a separate submodel registry. The specification advises against mixing the two approaches in one registry.
+
+### Putting ids in addresses
+
+The identifiers often look like web addresses, with slashes and colons that would break a request. They are therefore encoded as base64url, a form that only uses characters that are safe in an address. If a request fails, check this first.
+
+The flow leaves out access rights, registering new shells, and changing data. The specification shows this sequence and others, such as finding recent changes, under [interactions](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.2.1/http-rest-api/interactions.html).

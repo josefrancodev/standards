@@ -88,13 +88,7 @@ The diagram is based on version 09 of the message, and newer versions exist. `Pa
 
 The catalogue sorts messages into business areas, each with a four-letter code. The code starts the name of every message. In `pacs.008.001.09`, `pacs` is payments clearing and settlement, `008` is the customer credit transfer, `001` is the variant and `09` is the version.
 
-One payment usually needs several messages, because each step has its own:
-
-1. A company asks its bank to pay a supplier, with `pain.001` (`pain` is payments initiation).
-2. The bank passes the payment on to the supplier's bank, with `pacs.008`.
-3. The supplier's bank tells the supplier that the money has arrived, with a notification (`camt.054`) or on the account statement (`camt.053`). `camt` is cash management.
-
-The same details travel through the whole chain, so the supplier sees the reference that the company entered at the start.
+One payment usually needs several messages, because each step has its own. Two other areas play a part: `pain` is payments initiation, between a customer and a bank, and `camt` is cash management, which includes account statements. The [message flow](#message-flow) shows how they follow each other. The same details travel through the whole chain, so the supplier sees the reference that the company entered at the start.
 
 ### The people and the banks
 
@@ -169,3 +163,36 @@ The tour covers one message. It leaves out some of its parts, such as tax, regul
 - **Foreign exchange:** trades (`fxtr`) and their reporting (`fxmt`).
 - **Trade services:** messages that support trade finance (`tsin`, `tsrv` and `tsmt`).
 - **General:** opening and maintaining accounts (`acmt`), reports to authorities (`auth`), collateral (`colr`) and reference data (`reda`).
+
+## Message flow
+
+The example payment passes through four parties: the garden centre (the debtor), its bank, the supplier's bank, and the supplier (the creditor).
+
+```mermaid
+sequenceDiagram
+  participant D as Garden centre
+  participant DA as Its bank
+  participant CA as Supplier's bank
+  participant C as Supplier
+  D->>DA: pain.001 (please pay)
+  DA-->>D: pain.002 (status)
+  DA->>CA: pacs.008 (customer transfer)
+  CA-->>DA: pacs.002 (status)
+  Note over DA,CA: the money moves between the banks
+  CA->>C: camt.054 (you have been paid)
+  DA->>D: camt.053 (account statement)
+```
+
+This is a typical chain. ISO 20022 says what each message is for and who sends it to whom, but the payment system and the agreements between the banks decide which ones are used and when. Many leave out some of the status messages, for example, or place a clearing system between the two banks.
+
+### Instructions and reports
+
+`pain.001` and `pacs.008` ask for something to happen. The others report on it. A status message goes back one step, to whoever sent the instruction, so each bank only answers its neighbour. It carries a code, such as `ACSC` when settlement on the debtor's account is complete, or `RJCT` when the payment is rejected. A rejection also gives the reason.
+
+The last two messages are about accounts. `camt.054` tells the account owner about single entries, while `camt.053` is the statement with all the entries of a period.
+
+### When a payment fails
+
+What happens depends on whether the money has moved. Before settlement, the supplier's bank can reject the payment with a negative `pacs.002`, for example because the account number is wrong, and nothing has to be paid back. After settlement, a rejection is too late. The bank has to send the money back as a new transfer, with a `pacs.004` (payment return) that refers to the original.
+
+If no status arrives, a bank can ask for one with `pacs.028`. The flow leaves this out, along with requests to cancel a payment and payments that pass through other banks. The [catalogue](https://www.iso20022.org/iso-20022-message-definitions) describes each message and when to use it.

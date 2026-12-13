@@ -162,5 +162,43 @@ Most references accept more types than the diagram shows. A `subject` can be a `
 - **[Workflow](https://hl7.org/fhir/workflow-module.html):** appointments, tasks and requests for tests or services.
 - **[Financial](https://hl7.org/fhir/financial-module.html):** insurance cover, claims and bills.
 - **[Terminology](https://hl7.org/fhir/terminology-module.html):** how codes and lists of codes are defined.
-- **[Exchange](https://hl7.org/fhir/exchange-module.html):** the web API, messages and documents.
+- **[Exchange](https://hl7.org/fhir/exchange-module.html):** messages, documents and subscriptions. The web API is described below.
 - **[Extensions](https://hl7.org/fhir/extensibility.html) and [profiles](https://hl7.org/fhir/profiling.html):** how countries and projects add fields or make them stricter.
+
+## Message flow
+
+FHIR defines several ways to exchange resources. The most common is its web API, in which an app sends HTTP requests to a server. Here, a doctor's app reads the results of the visit, adds the prescription and later changes it.
+
+```mermaid
+sequenceDiagram
+  participant A as App
+  participant S as FHIR server
+  A->>S: GET /metadata
+  S-->>A: CapabilityStatement
+  A->>S: GET /Observation?encounter=Encounter/visit1
+  S-->>A: 200, Bundle of results
+  A->>S: POST /MedicationRequest
+  S-->>A: 201, with the new address and version 1
+  A->>S: PUT /MedicationRequest/rx1 (If-Match version 1)
+  alt nobody else has changed it
+    S-->>A: 200, now version 2
+  else it has changed since
+    S-->>A: 412, nothing is saved
+  end
+```
+
+FHIR defines each request and its answer, but not the order of the whole conversation. This is a typical one.
+
+### Finding out what the server can do
+
+Few servers support all of FHIR. The `CapabilityStatement` lists the resource types, searches and actions that this one supports, so an app can check before it relies on them.
+
+A search returns a `Bundle` with the matches. If there are many, the server can send them in pages, each with a link to the `next`. An app that ignores this link may miss results.
+
+### Creating and changing records
+
+With `POST`, the server chooses the `id` and returns the new address in the `Location` header. If the data breaks a rule, the answer is an error, such as `400` or `422`, and should include an `OperationOutcome` that explains the problem.
+
+Two people may edit the same prescription at once. Without protection, the second to save would erase the first one's change. A server that tracks versions gives a version number with each record, and the app sends it back in `If-Match`. If the record has changed in the meantime, the server answers `412`. The app should then read the record again and let the doctor decide. Not every server supports this, so check the `CapabilityStatement`.
+
+The flow leaves out signing in, deleting, and sending several changes as one transaction. The [web API page](https://hl7.org/fhir/http.html) describes all the requests, and the [exchange overview](https://hl7.org/fhir/exchange-module.html) compares the API with messages, documents and subscriptions.

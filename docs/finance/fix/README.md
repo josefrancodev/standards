@@ -86,7 +86,7 @@ The numbers in brackets are the tags. `Instrument`, `OrderQtyData` and `Parties`
 
 The two sides of a FIX connection exchange messages in a session. Every header says what the message is (`MsgType`, for example `D` for a new order and `8` for an execution report), who sent it, and who it is for. `SenderCompID` and `TargetCompID` hold short codes for the two firms.
 
-`MsgSeqNum` counts the messages sent in each direction. If message 41 arrives after message 39, the receiver knows that it missed one and asks for it again with a `ResendRequest`. This matters because a lost fill would leave a firm believing that it owns fewer shares than it does. The counting carries on if the connection drops and is restored. Each message ends with a `CheckSum`, which helps to detect garbled text.
+`MsgSeqNum` counts the messages sent in each direction. If message 41 arrives after message 39, the receiver knows that it missed one and [asks for it again](#when-a-message-is-missing). This matters because a lost fill would leave a firm believing that it owns fewer shares than it does. The counting carries on if the connection drops and is restored. Each message ends with a `CheckSum`, which helps to detect garbled text.
 
 ### Orders
 
@@ -149,5 +149,54 @@ This section covers a single order, and only a few of the fields in each message
 - **[Other kinds of order](https://fixtrading.org/packages/fix-latest-specification-trade/):** lists of orders, mass orders and cancellations, crosses, and orders with several legs.
 - **[After the trade](https://fixtrading.org/packages/fix-latest-specification-post-trade/):** splitting a trade between accounts (allocation), confirmations, trade reports, settlement instructions, positions and collateral.
 - **[Order states](https://fixtrading.org/packages/fix-latest-specification-order-state-changes/):** step-by-step scenarios for fills, changes, cancellations and rejections.
-- **[Sessions](https://fixtrading.org/standards/fixsession/):** logging on, heartbeats and the recovery of missed messages.
 - **[Encodings](https://fixtrading.org/standards/technical-standards/):** the `tag=value` text used above, and the XML, JSON and binary alternatives.
+
+## Message flow
+
+This is the order from the example, with the session around it. The fund opens the connection, so it is the initiator, and the broker is the acceptor.
+
+```mermaid
+sequenceDiagram
+  participant F as EXFUND
+  participant B as EXBROKER
+  F->>B: Logon
+  B-->>F: Logon
+  F->>B: NewOrderSingle (buy 1,000)
+  B-->>F: ExecutionReport (new)
+  loop while there is nothing else to send
+    F->>B: Heartbeat
+    B->>F: Heartbeat
+  end
+  B->>F: ExecutionReport (partially filled, 400)
+  B->>F: ExecutionReport (filled, 600)
+  F->>B: Logout
+  B-->>F: Logout
+```
+
+A `Logon` must be the first message, and the session only starts when the broker answers with its own. If the broker doesn't recognise the fund, it closes the connection instead. Either side can end the session with a `Logout`, and waits for the other to confirm it. `Logon`, `Heartbeat` and `Logout` only look after the session, but they share its numbering with the orders and reports.
+
+### Heartbeats
+
+A quiet market and a broken connection look the same from outside. At logon, the two sides agree an interval, `HeartBtInt`. Whoever has sent nothing for that long sends a `Heartbeat`. A side that has heard nothing for a little longer sends a `TestRequest`, which the other must answer with a `Heartbeat`. If no answer comes, the connection counts as lost.
+
+### When a message is missing
+
+Here, the first fill gets lost on its way to the fund:
+
+```mermaid
+sequenceDiagram
+  participant F as EXFUND
+  participant B as EXBROKER
+  B-xF: 41 ExecutionReport (400 filled)
+  B->>F: 42 ExecutionReport (600 filled)
+  Note over F: expected 41
+  F->>B: ResendRequest (from 41)
+  B->>F: 41 ExecutionReport, PossDupFlag=Y
+  B->>F: 42 ExecutionReport, PossDupFlag=Y
+```
+
+The fund asks for everything from 41 onwards, by setting `EndSeqNo` to `0`. The broker sends the messages again with their original numbers. `PossDupFlag` warns that the fund may have seen them before, so that it doesn't count the second fill twice.
+
+Some messages shouldn't be repeated, such as old heartbeats or an order whose price is out of date. The sender skips them with a `SequenceReset` that says which number comes next. A number that is lower than expected, without the flag, is a serious error. The session should then be ended and a person should look into it.
+
+The flow leaves out the daily restart of the numbering, rejected messages and encryption. The [session standards](https://fixtrading.org/standards/fixsession/) cover the session in full.

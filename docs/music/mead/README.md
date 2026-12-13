@@ -166,4 +166,13 @@ The [list of supported details](https://kb.ddex.net/implementing-each-standard/m
 - **Connections:** similar recordings, samples, artistic influences and the parts of a larger work.
 - **History and marketing:** awards, recording sessions and [focus tracks](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-releaseresourcework-metadata/communicating-focus-tracks-in-mead-and-pie/), which a label is promoting at the moment.
 
-The [specification](https://mead.ddex.net/media-enrichment-and-description/) also says how to exchange the messages. For the release itself and its terms, see [ERN](../ddex/README.md#data-model).
+The [specification](https://mead.ddex.net/media-enrichment-and-description/) has the complete structure. For the release itself and its terms, see [ERN](../ddex/README.md#data-model).
+
+## Message flow
+
+DDEX expects MEAD messages to [travel in two ways](https://kb.ddex.net/implementing-each-standard/media-enrichment-and-description-(mead)/mead-choreography/):
+
+- **With a release:** a record company sends the MEAD message next to an ERN message, as if it were another file of the release. The steps are the ones in the [ERN message flow](../ddex/README.md#message-flow).
+- **On its own:** a music service subscribes to a provider of metadata, and receives new details when there are any. This can use file transfer or a web service like the one for ERN.
+
+The two kinds of message can be updated separately. If a later ERN message arrives without a MEAD message, the MEAD details sent earlier still apply.

@@ -159,9 +159,46 @@ The actor is account `ana-17` on one learning platform. She passed the quiz with
 The tour covers the statement. The free text has one part for [tools that send and read data](https://opensource.ieee.org/xapi/xapi-base-standard-documentation/-/blob/main/9274.1.1%20xAPI%20Base%20Standard%20for%20Content.md) and one for [Learning Record Stores](https://opensource.ieee.org/xapi/xapi-base-standard-documentation/-/blob/main/9274.1.1%20xAPI%20Base%20Standard%20for%20LRSs.md). Other topics that they cover are:
 
 - **Documents:** besides statements, a store can keep free-form documents about an agent, about an activity, or about one agent's progress in an activity, such as a bookmark. Unlike statements, these can be replaced and deleted.
-- **The web API:** how to send, filter and fetch statements.
+- **Filters:** statements can be searched by person, verb, activity, time and more.
 - **Quiz questions:** there are ten interaction types, such as `choice`, `matching` and `numeric`, each with its own format for answers.
 - **Attachments and signatures:** a statement can carry files, such as a certificate, and can be digitally signed.
 - **Extensions:** extra data can be added to a result, a context or an activity definition.
 
 There are also [example statements](https://opensource.ieee.org/xapi/xapi-base-standard-examples).
+
+## Message flow
+
+Tools talk to a Learning Record Store over a web API. The quiz tool sends Ana's result, a reporting tool reads it, and the quiz tool later withdraws it because the quiz was marked wrongly.
+
+```mermaid
+sequenceDiagram
+  participant Q as Quiz tool
+  participant L as Learning Record Store
+  participant R as Reporting tool
+  Q->>L: POST /statements (Ana passed)
+  L-->>Q: 200, list of statement ids
+  R->>L: GET /statements?registration=...
+  L-->>R: 200, statements and a "more" address
+  loop until there is no "more"
+    R->>L: GET the "more" address
+    L-->>R: 200, next statements
+  end
+  Q->>L: POST /statements (voided, refers to the first)
+  L-->>Q: 200, list of statement ids
+  R->>L: GET /statements?registration=...
+  L-->>R: 200, without the first statement
+```
+
+The standard defines each request and its answer. The order here is an example. Every request and answer also carries the version of xAPI, in the `X-Experience-API-Version` header.
+
+### Sending safely
+
+A phone may lose its connection before the answer arrives, and then the tool can't tell whether the statement was stored. If the tool gave the statement an `id`, it can simply send it again. The store never changes a statement that it already has. If a different statement arrives with the same `id`, the store should answer `409`.
+
+The store can answer before the statement is ready to be read. A report made a moment later may therefore miss it. The `X-Experience-API-Consistent-Through` header says up to what time the results should be complete.
+
+### Withdrawing a statement
+
+The voiding statement doesn't delete anything. The store stops returning the first statement in ordinary searches, but still gives it to anyone who asks for it by its `id` with `voidedStatementId`. The voiding statement itself still shows up, so there is a record of the correction.
+
+The flow leaves out signing in, for which the standard sets no single method, and the requests for [documents](#what-is-left-out). Those can be overwritten, so they use version checks to stop two tools from erasing each other's changes. The part for [Learning Record Stores](https://opensource.ieee.org/xapi/xapi-base-standard-documentation/-/blob/main/9274.1.1%20xAPI%20Base%20Standard%20for%20LRSs.md) has every request.

@@ -97,7 +97,7 @@ Some parts are reused under a name that says what they do here. The invoice has 
 
 ### From order to invoice
 
-An invoice is a request for payment. It usually comes near the end of a process that UBL covers from the start. The buyer sends an `Order`, and the seller answers with an `OrderResponse`. A `DespatchAdvice` says that the goods are on their way, and the receiver can confirm what arrived with a `ReceiptAdvice`. Then comes the `Invoice`. If it turns out to be too high, perhaps because goods were damaged, the seller corrects it with a `CreditNote`.
+An invoice is a request for payment. It usually comes near the end of a process that UBL covers from the start, with documents for the order, the delivery and any corrections. The [message flow](#message-flow) shows them in order.
 
 The documents point to each other instead of repeating everything. `OrderReference` holds the number of the buyer's order, and each invoice line can refer to a line of that order. With these references, the buyer's software can check that the company is paying for what it ordered and received.
 
@@ -173,3 +173,39 @@ This section covers one document type, and only its core. An invoice can also ho
 - **[Business directories and agreements](https://docs.oasis-open.org/ubl/UBL-2.5.html#S-BUSINESS-DIRECTORY-AND-AGREEMENTS):** what a company can exchange electronically, and on what terms.
 
 The [list of document types](https://docs.oasis-open.org/ubl/UBL-2.5.html#S-UBL-2.5-DOCUMENT-SCHEMAS) has the schema for each one. UBL can also be [extended](https://docs.oasis-open.org/ubl/UBL-2.5.html#S-EXTENSION-METHODOLOGY-AND-VALIDATION) with fields of your own.
+
+## Message flow
+
+This is the sale behind the example invoice, from the garden centre's order to the toolmaker's request for payment. The last two messages are only needed if there is a problem.
+
+```mermaid
+sequenceDiagram
+  participant B as Garden centre (buyer)
+  participant S as Toolmaker (seller)
+  B->>S: Order PO-77
+  S-->>B: OrderResponse
+  S->>B: DespatchAdvice
+  Note over B,S: the goods travel
+  B->>S: ReceiptAdvice
+  S->>B: Invoice INV-1042
+  opt something is wrong with the goods or the invoice
+    B->>S: InvoiceStatusResponse
+    S->>B: CreditNote
+  end
+```
+
+UBL describes these processes, but doesn't force anyone to follow all of them. Many companies only exchange invoices. Its documents also don't say how they travel, so the partners or their network choose that.
+
+### Agreeing on the order
+
+An `Order` is a proposal until the seller answers. The `OrderResponse` can accept it, reject it, or propose changes such as another delivery date. It then describes the whole order as the seller sees it, and not only the differences.
+
+The buyer can change an agreed order with an `OrderChange`, or withdraw it with an `OrderCancellation`. The contract decides until when this is possible. It may be too late once the goods are being made or are on their way.
+
+### Delivery and payment
+
+The `DespatchAdvice` says what was sent, and the `ReceiptAdvice` says what arrived, including anything missing or damaged. In practice, companies often use only one of the two.
+
+The invoice can follow either of them. If it comes after the despatch, the seller doesn't yet know what arrived, so a mistake is corrected afterwards. The buyer can object with an `InvoiceStatusResponse`, and the seller lowers the amount with a `CreditNote`. An invoice that waits for the receipt can be right the first time. UBL also allows invoices to be sent in advance.
+
+The flow leaves out everything before the order, such as catalogues and quotations, and cases in which the customer writes the invoice. The specification describes [ordering](https://docs.oasis-open.org/ubl/UBL-2.5.html#S-ORDERING-POST-AWARD), [fulfilment](https://docs.oasis-open.org/ubl/UBL-2.5.html#S-FULFILMENT-INTRODUCTION) and [billing](https://docs.oasis-open.org/ubl/UBL-2.5.html#S-BILLING) in detail.

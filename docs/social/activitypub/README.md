@@ -150,5 +150,40 @@ The diagram shows only a few of the properties, and doesn't draw the links betwe
 - **[Links and mentions](https://www.w3.org/TR/activitystreams-core/#link):** a property can hold a whole object, its address or a `Link` with extra details.
 - **[Paging](https://www.w3.org/TR/activitystreams-core/#paging):** how long collections are divided.
 - **[Client to server](https://www.w3.org/TR/activitypub/#client-to-server-interactions):** how an app posts to its user's `outbox`.
-- **[Server to server](https://www.w3.org/TR/activitypub/#server-to-server-interactions):** what a server should do when it receives each type of activity.
+- **[Server to server](https://www.w3.org/TR/activitypub/#server-to-server-interactions):** what a server should do when it receives the types of activity that aren't in the message flow below.
 - **[Security](https://www.w3.org/TR/activitypub/#security-considerations):** signing in, checking who sent a message and dealing with spam.
+
+## Message flow
+
+Two servers take part here, one for each person. Nour, on `social.example`, follows Teo, on `garden.example`. Teo then writes a post, and Nour replies to it.
+
+```mermaid
+sequenceDiagram
+  participant N as social.example (Nour)
+  participant T as garden.example (Teo)
+  N->>T: GET Teo's actor
+  T-->>N: Person, with the inbox address
+  N->>T: POST Follow to Teo's inbox
+  alt Teo agrees
+    T->>N: POST Accept to Nour's inbox
+    Note over N,T: Nour is now in Teo's followers
+    T->>N: POST Create (Teo's post)
+    N->>T: POST Create (Nour's reply)
+  else Teo refuses
+    T->>N: POST Reject to Nour's inbox
+  end
+```
+
+Every arrow with a `POST` is a separate HTTP request. The answer to a `Follow` comes later, as a new activity sent to Nour's inbox, and not in the HTTP response. This gives Teo time to decide, so it can arrive seconds or days later.
+
+### Following
+
+Each server keeps its own lists. When Teo's server accepts, it adds Nour to Teo's `followers`. When the `Accept` arrives, Nour's server adds Teo to Nour's `following`. A server can also accept every request automatically.
+
+Teo's server doesn't have to send a `Reject`, for example to protect Teo's privacy. Nour's server may therefore wait for an answer that never comes, and shouldn't show the request as accepted in the meantime.
+
+### Delivering a post
+
+Teo's server finds the inbox of each follower and posts the activity there. It should do this in the background, and try again if a server can't be reached for a while. The same activity can arrive twice, for example because Nour is both a follower and named in the post. The receiving server recognises the copy by its `id` and drops it.
+
+The flow leaves out how each server checks who sent a request, which the standard doesn't settle. It also leaves out [forwarding](https://www.w3.org/TR/activitypub/#inbox-forwarding), with which Teo's server can pass Nour's reply on to Teo's other followers. The full rules are under [server to server](https://www.w3.org/TR/activitypub/#server-to-server-interactions).

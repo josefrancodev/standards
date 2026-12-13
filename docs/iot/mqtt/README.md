@@ -110,9 +110,60 @@ The guarantee covers one hop at a time, from publisher to server or from server 
 
 A device that loses power can't announce that it has gone. To cover this, a client can leave a will message with the server when it connects. If the connection ends without a normal `DISCONNECT`, the server publishes the will on the client's behalf. The `Will Delay Interval` makes it wait, though never beyond the end of the session. If the client reconnects to its session in time, the will isn't sent, so a short interruption doesn't raise a false alarm.
 
+## Message flow
+
+Everything in MQTT happens between a client and the server, and most packets expect an answer. Here, a greenhouse controller reports its status and a temperature, and a dashboard follows them.
+
+```mermaid
+sequenceDiagram
+  participant G as greenhouse-7
+  participant S as Server
+  participant D as dashboard
+  G->>S: CONNECT (with a will message)
+  S-->>G: CONNACK
+  G->>S: PUBLISH status "online" (QoS 1, retained)
+  S-->>G: PUBACK
+  Note over S,D: dashboard connects in the same way
+  D->>S: SUBSCRIBE farm/greenhouse-7/#35;
+  S-->>D: SUBACK
+  S->>D: PUBLISH status "online" (QoS 1)
+  D-->>S: PUBACK
+  G->>S: PUBLISH temperature (QoS 0)
+  S->>D: PUBLISH temperature (QoS 0)
+  Note over G: loses power
+  S->>D: PUBLISH status "offline" (the will)
+  D-->>S: PUBACK
+```
+
+`CONNECT` must be the first packet on a connection, and can only be sent once. The server answers with `CONNACK`, which says whether it accepts the client. After that, the two sides don't take turns. A client can publish and subscribe at any time, and the server can send it messages at any time.
+
+The controller and the dashboard never see each other's answers. The `PUBACK` that the controller gets only means that the server has taken over the message.
+
+### Exactly once
+
+With QoS 1, the sender can't tell whether the message or its `PUBACK` was lost, so sending again may create a duplicate. QoS 2 solves this in two rounds:
+
+```mermaid
+sequenceDiagram
+  participant A as Sender
+  participant B as Receiver
+  A->>B: PUBLISH (QoS 2, Packet Identifier 7)
+  Note over B: remembers 7
+  B-->>A: PUBREC 7
+  A->>B: PUBREL 7
+  Note over B: forgets 7
+  B-->>A: PUBCOMP 7
+```
+
+In the first round, the receiver takes the message and remembers its `Packet Identifier`. If the same packet arrives again, the receiver confirms it but doesn't pass it on twice. In the second round, the sender promises not to send that message again, so the receiver can forget the number. The sender can then use it for another message.
+
+### After a lost connection
+
+Nobody resends a packet just because an answer is slow. It only happens when the client reconnects and its session still exists. Both sides then send again any `PUBLISH` (QoS 1 or 2) or `PUBREL` that wasn't confirmed, with the original identifiers. If the session has ended, unfinished messages may be lost, whatever their QoS.
+
 ### Example
 
-MQTT is a binary protocol, so this is a plain-text trace of the packets in our own notation. Only the main fields are shown.
+This is the same exchange with the main fields of each packet. MQTT is a binary protocol, so the plain-text notation is our own.
 
 ```text
 greenhouse-7 -> server   CONNECT    Client Identifier=greenhouse-7  Clean Start=1  Keep Alive=60
@@ -140,11 +191,10 @@ The greenhouse controller leaves its will as it connects, then publishes `online
 
 ### What is left out
 
-The trace uses 6 of the 15 [packet types](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901022). The specification also describes:
+The flow uses 9 of the 15 [packet types](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901022). The specification also describes:
 
 - **[Shared subscriptions](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901250):** several sessions divide the matching messages between them, to share the work.
 - **[Properties](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901027):** optional extras on packets, such as an expiry time for a message or your own name and value pairs.
 - **[Request and response](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901252):** a message can name the topic on which it expects an answer.
 - **[Flow control](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901251):** a limit on how many unconfirmed messages can be under way.
 - **[Enhanced authentication](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901256) and [security](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901261):** ways to log in beyond a user name and password, and advice on protecting the traffic.
-- **[The four-packet exchange](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html#_Toc3901237)** behind QoS 2.

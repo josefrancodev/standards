@@ -193,3 +193,43 @@ The [ERN specification](https://ern.ddex.net/electronic-release-notification-mes
 - **Purging:** the `PurgeReleaseMessage` removes a release completely.
 
 Works have only an identifier in ERN. Their writers and shares are the subject of [MWN](https://ddex.net/standards/musical-works-data-and-rights-communication/).
+
+## Message flow
+
+ERN also defines how the messages reach a music service. There are two ways: [cloud storage](https://ernccloud.ddex.net/electronic-release-notification-message-suite-part-3-choreographies-for-cloud-based-storage/), where the sender places files on a server, and [web services](https://erncws.ddex.net/electronic-release-notification-message-suite-part-4-choreography-for-web-services/), where the music service asks for them. The diagram shows the second, in version 1.8:
+
+```mermaid
+sequenceDiagram
+  participant M as Music service
+  participant R as Record company
+  M->>R: GET ERN Feed
+  R-->>M: feed of available releases
+  M->>R: GET ERN Message
+  R-->>M: NewReleaseMessage
+  loop for each audio or image file
+    M->>R: GET ERN Resource
+    R-->>M: file
+  end
+  M->>R: DELETE ERN Message
+  R-->>M: 204 (done)
+  opt report on the processing
+    M->>R: POST Release Status
+    R-->>M: 204 (received)
+  end
+```
+
+DDEX presents this as a typical exchange. The two companies agree on the details, such as how often the music service checks the feed.
+
+### Who starts
+
+The record company can't push anything. It puts a release in its feed and waits for the music service to ask. This also applies to urgent news, such as a takedown, so the partners may agree on frequent checks or a separate feed for priority messages.
+
+With cloud storage, the first step is the other way round. The sender uploads a folder with the message and its files, and the music service answers with an `AcknowledgementMessage`.
+
+### Confirming and updating
+
+With `DELETE`, the music service says that it has the message and all its files. The record company can then remove the entry from the feed. The music service may not have processed the release yet, which is why there is a separate status report for problems found later. Confirmations matter because the messages are part of a contract. A label may need to prove that a service received a takedown.
+
+An update uses the same steps with a new `NewReleaseMessage`. The feed never offers two messages about one release. The record company removes the old entry first, so the music service can't pick up outdated information.
+
+The flow leaves out logging in, errors, and the delivery of releases in batches. DDEX's [guidance on choreographies](https://kb.ddex.net/implementing-each-standard/best-practices-for-all-ddex-standards/guidance-on-message-exchange-protocols-and-choreographies/) covers these and the other standards in the family.
