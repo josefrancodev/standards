@@ -8,6 +8,12 @@ Standards are organized by domain.
 |---|---|
 | [EIDR](audiovisual/eidr/README.md) | Permanent identifiers for films, TV programmes and their versions |
 
+## Finance
+
+| Standard | Description |
+|---|---|
+| [ISO 20022](finance/iso-20022/README.md) | Messages for payments, securities and other financial transactions |
+
 ## Industry
 
 | Standard | Description |
