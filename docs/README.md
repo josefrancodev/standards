@@ -127,6 +127,12 @@ Standards are organized by domain.
 |---|---|
 | [DataCite Metadata Schema](research/datacite/README.md) | Metadata for citing and finding datasets and other research outputs |
 
+## Social
+
+| Standard | Description |
+|---|---|
+| [ActivityPub](social/activitypub/README.md) | Protocol for connecting separate social networks |
+
 ## Software
 
 | Standard | Description |
