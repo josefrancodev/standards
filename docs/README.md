@@ -26,6 +26,12 @@ Standards are organized by domain.
 |---|---|
 | [UBL](commerce/ubl/README.md) | Business documents such as orders, invoices and delivery notes |
 
+## Construction
+
+| Standard | Description |
+|---|---|
+| [IFC](construction/ifc/README.md) | Data model for buildings and infrastructure, shared between design and construction tools |
+
 ## Finance
 
 | Standard | Description |
