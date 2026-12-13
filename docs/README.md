@@ -46,6 +46,12 @@ Standards are organized by domain.
 | [ISO 20022](finance/iso-20022/README.md) | Messages for payments, securities and other financial transactions |
 | [XBRL](finance/xbrl/README.md) | Business and financial reports that software can read |
 
+## Genealogy
+
+| Standard | Description |
+|---|---|
+| [GEDCOM](genealogy/gedcom/README.md) | File format for exchanging family trees between genealogy programs |
+
 ## Industry
 
 | Standard | Description |
