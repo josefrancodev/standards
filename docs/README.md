@@ -115,6 +115,12 @@ Standards are organized by domain.
 |---|---|
 | [vCard](people/vcard/README.md) | Contact details for people and organisations |
 
+## Publishing
+
+| Standard | Description |
+|---|---|
+| [EPUB](publishing/epub/README.md) | File format for digital books and other publications |
+
 ## Software
 
 | Standard | Description |
