@@ -58,6 +58,12 @@ Standards are organized by domain.
 |---|---|
 | [GeoJSON](geography/geojson/README.md) | Places and shapes on a map, described in JSON |
 
+## Government
+
+| Standard | Description |
+|---|---|
+| [Open Contracting Data Standard](government/open-contracting/README.md) | Data about public contracts, from planning to completion |
+
 ## Industry
 
 | Standard | Description |
