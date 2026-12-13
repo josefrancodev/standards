@@ -52,6 +52,12 @@ Standards are organized by domain.
 |---|---|
 | [GEDCOM](genealogy/gedcom/README.md) | File format for exchanging family trees between genealogy programs |
 
+## Geography
+
+| Standard | Description |
+|---|---|
+| [GeoJSON](geography/geojson/README.md) | Places and shapes on a map, described in JSON |
+
 ## Industry
 
 | Standard | Description |
