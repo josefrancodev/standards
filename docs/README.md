@@ -14,6 +14,12 @@ Standards are organized by domain.
 |---|---|
 | [Darwin Core](biology/darwin-core/README.md) | Shared terms for records of species, specimens and where they were found |
 
+## Calendar
+
+| Standard | Description |
+|---|---|
+| [iCalendar](calendar/icalendar/README.md) | Events, tasks and reminders shared between calendar apps |
+
 ## Finance
 
 | Standard | Description |
