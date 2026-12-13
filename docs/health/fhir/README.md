@@ -156,7 +156,7 @@ All four resources refer to the same patient, `Patient/ana`, whose own record is
 Most references accept more types than the diagram shows. A `subject` can be a `Group`, for example, and a `requester` can be an `Organization`. R4, the version that the United States programme uses, has some different names, such as `period` instead of `actualPeriod`. The other areas are:
 
 - **[Clinical summary](https://hl7.org/fhir/clinicalsummary-module.html):** allergies, procedures, care plans and family history.
-- **[Diagnostics](https://hl7.org/fhir/diagnostics-module.html):** laboratory and imaging reports, samples and genetic data. A `DiagnosticReport` groups the observations of one set of tests.
+- **[Diagnostics](https://hl7.org/fhir/diagnostics-module.html):** laboratory and imaging reports, samples and genetic data. A `DiagnosticReport` groups the observations of one set of tests. The images themselves are usually in [DICOM](../dicom/README.md).
 - **[Medications](https://hl7.org/fhir/medications-module.html):** the steps after the prescription, and vaccinations.
 - **[Administration](https://hl7.org/fhir/administration-module.html):** places, devices, services and longer periods of care.
 - **[Workflow](https://hl7.org/fhir/workflow-module.html):** appointments, tasks and requests for tests or services.

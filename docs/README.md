@@ -132,6 +132,7 @@ Medical care and the records it produces, shared between hospitals, laboratories
 
 | Standard | Description |
 |---|---|
+| [DICOM](health/dicom/README.md) | Medical images such as X-rays and CT scans, and their exchange |
 | [FHIR](health/fhir/README.md) | Health records exchanged between systems, such as patients and test results |
 
 ## Heritage
