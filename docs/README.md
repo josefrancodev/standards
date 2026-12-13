@@ -82,6 +82,12 @@ Standards are organized by domain.
 |---|---|
 | [Asset Administration Shell](industry/asset-administration-shell/README.md) | Digital twins of industrial assets such as machines and products |
 
+## IoT
+
+| Standard | Description |
+|---|---|
+| [MQTT](iot/mqtt/README.md) | Lightweight publish and subscribe messaging for devices and applications |
+
 ## Meta
 
 | Standard | Description |
