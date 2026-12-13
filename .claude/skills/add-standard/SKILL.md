@@ -135,12 +135,16 @@ Don't send the diagram to a public rendering service without asking. If you can'
 
 ## 5. Update the index
 
-Add the standard to `docs/README.md`, under a heading for its domain. Keep domains and standards in alphabetical order.
+Add the standard to `docs/README.md`. Each domain has a heading and a table with one row per standard. Keep domains and rows in alphabetical order.
+
+Capitalize the domain in the heading the way it is normally written: `People`, `IoT`, `TV`. The folder name stays lowercase.
 
 ```markdown
-## people
+## People
 
-- [vCard](people/vcard/README.md): contact details for people and organisations
+| Standard | Description |
+|---|---|
+| [vCard](people/vcard/README.md) | Contact details for people and organisations |
 ```
 
 ## 6. Report

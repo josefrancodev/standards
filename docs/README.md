@@ -2,6 +2,8 @@
 
 Standards are organized by domain.
 
-## meta
+## Meta
 
-- [Schema.org](meta/schema-org/README.md): general-purpose vocabulary for structured data on the web
+| Standard | Description |
+|---|---|
+| [Schema.org](meta/schema-org/README.md) | General-purpose vocabulary for structured data on the web |
