@@ -24,4 +24,5 @@ Standards are organized by domain.
 
 | Standard | Description |
 |---|---|
+| [DDEX](music/ddex/README.md) | Messages for exchanging music release, rights and sales data between companies |
 | [MusicBrainz](music/musicbrainz/README.md) | Database schema and identifiers for artists, recordings, releases and works |
