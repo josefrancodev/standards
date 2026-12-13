@@ -19,3 +19,9 @@ Standards are organized by domain.
 | Standard | Description |
 |---|---|
 | [Schema.org](meta/schema-org/README.md) | General-purpose vocabulary for structured data on the web |
+
+## Music
+
+| Standard | Description |
+|---|---|
+| [MusicBrainz](music/musicbrainz/README.md) | Database schema and identifiers for artists, recordings, releases and works |
