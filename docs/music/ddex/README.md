@@ -12,7 +12,7 @@ A family of message standards that music companies use to exchange data about re
 A recording passes through studios, labels, distributors, streaming services and rights societies, and each needs data from the others. DDEX gives them common formats, so they don't have to agree a new one with every partner. The main standards are:
 
 - **[ERN](https://ddex.net/standards/electronic-release-notification-message-suite/):** releases, and when, where and how they can be offered
-- **[MEAD](https://ddex.net/standards/media-enrichment-and-description/):** extra details for marketing, such as chart positions and awards
+- **[MEAD](https://ddex.net/standards/media-enrichment-and-description/):** extra descriptive details, such as mood, chart positions and awards ([entry](../mead/README.md))
 - **[RIN](https://ddex.net/standards/recording-information-notification/):** who did what in a studio session
 - **[DSR](https://ddex.net/standards/digital-sales-reporting-message-suite/):** sales and usage reports from services to rights owners
 - **[CDM](https://ddex.net/standards/claim-detail-message-suite/):** claims and invoice details for musical works
