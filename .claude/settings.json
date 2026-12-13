@@ -1,0 +1,9 @@
+{
+  "enabledPlugins": {
+    "humanizer@humanizer": true,
+    "commit-commands@anthropic-plugin-directory": true,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "skill-creator@anthropic-plugin-directory": true,
+    "claude-code-setup@anthropic-plugin-directory": true
+  }
+}
