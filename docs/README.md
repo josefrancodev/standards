@@ -16,6 +16,7 @@ Standards are organized by domain.
 - [Government](#government)
 - [Health](#health)
 - [Heritage](#heritage)
+- [Identity](#identity)
 - [Industry](#industry)
 - [IoT](#iot)
 - [Law](#law)
@@ -126,6 +127,14 @@ Objects, sites and events of the past, as documented by museums, archives and li
 | Standard | Description |
 |---|---|
 | [CIDOC CRM](heritage/cidoc-crm/README.md) | Concepts and relations for describing cultural heritage and its history |
+
+## Identity
+
+Who someone is online and what they allow: signing in, and giving apps access to accounts and data. Contact details are under People.
+
+| Standard | Description |
+|---|---|
+| [OAuth 2.0](identity/oauth-2/README.md) | Permission for an app to use someone's data without their password |
 
 ## Industry
 
