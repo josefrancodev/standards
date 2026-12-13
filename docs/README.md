@@ -64,6 +64,12 @@ Standards are organized by domain.
 |---|---|
 | [Open Contracting Data Standard](government/open-contracting/README.md) | Data about public contracts, from planning to completion |
 
+## Health
+
+| Standard | Description |
+|---|---|
+| [FHIR](health/fhir/README.md) | Health records exchanged between systems, such as patients and test results |
+
 ## Industry
 
 | Standard | Description |
