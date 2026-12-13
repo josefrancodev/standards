@@ -149,4 +149,4 @@ Capitalize the domain in the heading the way it is normally written: `People`, `
 
 ## 6. Report
 
-Tell the user which domain you chose and why, what shows that the standard is open (with the link), and which files you created. Don't commit unless asked.
+Tell the user which domain you chose and why, what shows that the standard is open (with the link), and which files you created. Commit only when asked, with one standard per commit.
