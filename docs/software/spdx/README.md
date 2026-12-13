@@ -19,7 +19,7 @@ Version 3 was a major redesign, and many tools still work with 2.2 or 2.3. Check
 
 ## Context
 
-Software suppliers, open source projects and compliance teams use it. CycloneDX covers much of the same ground. SPDX began with licensing and CycloneDX with security, though both now do both, so the choice often depends on your tools and customers.
+Software suppliers, open source projects and compliance teams use it. [CycloneDX](../cyclonedx/README.md) covers much of the same ground. SPDX began with licensing and CycloneDX with security, though both now do both, so the choice often depends on your tools and customers.
 
 The [SPDX License List](https://spdx.org/licenses/) is useful on its own. Its short identifiers, such as `MIT` and `Apache-2.0`, are widely used in source files and package managers.
 

@@ -34,5 +34,6 @@ Standards are organized by domain.
 | Standard | Description |
 |---|---|
 | [AsyncAPI](software/asyncapi/README.md) | Descriptions of event-driven and message-based APIs |
+| [CycloneDX](software/cyclonedx/README.md) | Bill of materials for software and other systems, with a focus on security |
 | [OpenAPI](software/openapi/README.md) | Descriptions of HTTP APIs |
 | [SPDX](software/spdx/README.md) | Bill of materials for software and other systems, with a focus on licensing |
