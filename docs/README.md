@@ -2,6 +2,12 @@
 
 Standards are organized by domain.
 
+## Audiovisual
+
+| Standard | Description |
+|---|---|
+| [EIDR](audiovisual/eidr/README.md) | Permanent identifiers for films, TV programmes and their versions |
+
 ## Industry
 
 | Standard | Description |
