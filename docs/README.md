@@ -4,6 +4,7 @@ Standards are organized by domain.
 
 ## Contents
 
+- [AI](#ai)
 - [API](#api)
 - [Audiovisual](#audiovisual)
 - [Biology](#biology)
@@ -34,6 +35,14 @@ Standards are organized by domain.
 - [Syndication](#syndication)
 - [Transport](#transport)
 - [Web](#web)
+
+## AI
+
+Artificial intelligence, such as assistants and agents that act for people: how they get instructions, use other systems and work together.
+
+| Standard | Description |
+|---|---|
+| [AGENTS.md](ai/agents-md/README.md) | Instructions for AI coding agents, kept with a project's code |
 
 ## API
 
