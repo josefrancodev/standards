@@ -44,6 +44,7 @@ Artificial intelligence, such as assistants and agents that act for people: how 
 |---|---|
 | [Agent Skills](ai/agent-skills/README.md) | Folders of instructions that teach an AI agent a task |
 | [AGENTS.md](ai/agents-md/README.md) | Instructions for AI coding agents, kept with a project's code |
+| [MCP](ai/mcp/README.md) | Protocol for connecting AI applications to tools and data |
 
 ## API
 
