@@ -161,6 +161,7 @@ Identity and access management: who someone is online and what they may do. It c
 
 | Standard | Description |
 |---|---|
+| [AuthZEN Authorization API](iam/authzen/README.md) | API for asking a decision service whether someone may do something |
 | [OAuth 2.0](iam/oauth-2/README.md) | Permission for an app to use someone's data without their password |
 | [OpenID Connect](iam/openid-connect/README.md) | Signing in to an app with an account from another provider |
 | [SCIM](iam/scim/README.md) | Creating, updating and removing user accounts and groups in other apps |
