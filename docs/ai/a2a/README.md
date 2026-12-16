@@ -21,7 +21,7 @@ To give a model access to a tool or a database, use [MCP](../mcp/README.md). The
 
 Companies use it to connect agents across products and suppliers. The foundation [says](https://aaif.io/blog/a2a-joins-aaif) that more than 150 organisations support it, and that it is in use in areas such as supply chains and financial services.
 
-The same operations can travel as [JSON-RPC](https://www.jsonrpc.org/specification), as gRPC or as plain [HTTP](../../web/http/README.md) with JSON. Agents can sign in to each other with existing methods, including [OAuth 2.0](../../identity/oauth-2/README.md) and [OpenID Connect](../../identity/openid-connect/README.md).
+The same operations can travel as [JSON-RPC](https://www.jsonrpc.org/specification), as gRPC or as plain [HTTP](../../web/http/README.md) with JSON. Agents can sign in to each other with existing methods, including [OAuth 2.0](../../iam/oauth-2/README.md) and [OpenID Connect](../../iam/openid-connect/README.md).
 
 ## Data model
 

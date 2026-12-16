@@ -18,7 +18,7 @@ Standards are organized by domain.
 - [Government](#government)
 - [Health](#health)
 - [Heritage](#heritage)
-- [Identity](#identity)
+- [IAM](#iam)
 - [Industry](#industry)
 - [IoT](#iot)
 - [Law](#law)
@@ -155,15 +155,15 @@ Objects, sites and events of the past, as documented by museums, archives and li
 |---|---|
 | [CIDOC CRM](heritage/cidoc-crm/README.md) | Concepts and relations for describing cultural heritage and its history |
 
-## Identity
+## IAM
 
-Who someone is online and what they allow: signing in, and giving apps access to accounts and data. Contact details are under People.
+Identity and access management: who someone is online and what they may do. It covers signing in, giving apps access to accounts and data, and the rules that decide who can use what. Contact details are under People.
 
 | Standard | Description |
 |---|---|
-| [OAuth 2.0](identity/oauth-2/README.md) | Permission for an app to use someone's data without their password |
-| [OpenID Connect](identity/openid-connect/README.md) | Signing in to an app with an account from another provider |
-| [WebAuthn](identity/webauthn/README.md) | Signing in with a passkey or security key instead of a password |
+| [OAuth 2.0](iam/oauth-2/README.md) | Permission for an app to use someone's data without their password |
+| [OpenID Connect](iam/openid-connect/README.md) | Signing in to an app with an account from another provider |
+| [WebAuthn](iam/webauthn/README.md) | Signing in with a passkey or security key instead of a password |
 
 ## Industry
 
@@ -252,7 +252,7 @@ Scholarly work and its outputs, such as papers, datasets and software, and how t
 
 ## Security
 
-Weaknesses in software and other systems, and how people share what they know about them. Signing in and giving access are under Identity.
+Weaknesses in software and other systems, and how people share what they know about them. Signing in and access control are under IAM.
 
 | Standard | Description |
 |---|---|

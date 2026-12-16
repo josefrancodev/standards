@@ -21,7 +21,7 @@ The client always speaks first. If a server has to send news at any moment, or s
 
 Three versions are in use. [HTTP/1.1](https://www.rfc-editor.org/info/rfc9112) sends messages as text. [HTTP/2](https://www.rfc-editor.org/info/rfc9113) sends them in a compact binary form, with many at once on one connection. [HTTP/3](https://www.rfc-editor.org/info/rfc9114) does the same over QUIC, where one lost packet doesn't hold up everything else. A request means the same in all three, so most developers rarely need to think about the version.
 
-`https` is HTTP over an encrypted connection. Many standards build on HTTP, including [OAuth 2.0](../../identity/oauth-2/README.md), [ActivityPub](../../social/activitypub/README.md) and [FHIR](../../health/fhir/README.md).
+`https` is HTTP over an encrypted connection. Many standards build on HTTP, including [OAuth 2.0](../../iam/oauth-2/README.md), [ActivityPub](../../social/activitypub/README.md) and [FHIR](../../health/fhir/README.md).
 
 ## Data model
 

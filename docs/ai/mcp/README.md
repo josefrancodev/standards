@@ -23,7 +23,7 @@ A server can give a model instructions and act on your behalf, so connect only t
 
 Chat assistants and coding tools use MCP to reach other systems. The project keeps a [list of them](https://modelcontextprotocol.io/clients).
 
-Messages follow [JSON-RPC 2.0](https://www.jsonrpc.org/specification), a small format for calling functions on another computer. They travel over [HTTP](../../web/http/README.md), or directly between two programs on the same machine. Access to remote servers is based on a draft of OAuth 2.1, the planned successor to [OAuth 2.0](../../identity/oauth-2/README.md). An [agent skill](../agent-skills/README.md) can explain to a model when and how to use a server's tools.
+Messages follow [JSON-RPC 2.0](https://www.jsonrpc.org/specification), a small format for calling functions on another computer. They travel over [HTTP](../../web/http/README.md), or directly between two programs on the same machine. Access to remote servers is based on a draft of OAuth 2.1, the planned successor to [OAuth 2.0](../../iam/oauth-2/README.md). An [agent skill](../agent-skills/README.md) can explain to a model when and how to use a server's tools.
 
 The 2026-07-28 version changed how a conversation works, so many older guides no longer match it. See [No session to keep](#no-session-to-keep).
 

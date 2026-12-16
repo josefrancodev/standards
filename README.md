@@ -23,7 +23,7 @@ Each guide helps you decide whether a standard is relevant to you. If the standa
 | Send orders and invoices to other companies | [UBL](docs/commerce/ubl/README.md) |
 | Put places and shapes on a map | [GeoJSON](docs/geography/geojson/README.md) |
 | Connect separate social networks | [ActivityPub](docs/social/activitypub/README.md) |
-| Let people sign in with an existing account | [OpenID Connect](docs/identity/openid-connect/README.md) |
+| Let people sign in with an existing account | [OpenID Connect](docs/iam/openid-connect/README.md) |
 | Connect AI applications to tools and data | [MCP](docs/ai/mcp/README.md) |
 | List the components in your software | [CycloneDX](docs/software/cyclonedx/README.md) or [SPDX](docs/software/spdx/README.md) |
 
@@ -33,7 +33,7 @@ These are only a few of them. See [all the standards](docs/README.md), or go str
 <summary><b>All domains</b></summary>
 <br>
 
-[AI](docs/README.md#ai) · [API](docs/README.md#api) · [Audiovisual](docs/README.md#audiovisual) · [Biology](docs/README.md#biology) · [Calendar](docs/README.md#calendar) · [Commerce](docs/README.md#commerce) · [Construction](docs/README.md#construction) · [Education](docs/README.md#education) · [Finance](docs/README.md#finance) · [Genealogy](docs/README.md#genealogy) · [Geography](docs/README.md#geography) · [Government](docs/README.md#government) · [Health](docs/README.md#health) · [Heritage](docs/README.md#heritage) · [Identity](docs/README.md#identity) · [Industry](docs/README.md#industry) · [IoT](docs/README.md#iot) · [Law](docs/README.md#law) · [Messaging](docs/README.md#messaging) · [Meta](docs/README.md#meta) · [Music](docs/README.md#music) · [Observability](docs/README.md#observability) · [People](docs/README.md#people) · [Publishing](docs/README.md#publishing) · [Research](docs/README.md#research) · [Security](docs/README.md#security) · [Social](docs/README.md#social) · [Software](docs/README.md#software) · [Syndication](docs/README.md#syndication) · [Transport](docs/README.md#transport) · [Web](docs/README.md#web)
+[AI](docs/README.md#ai) · [API](docs/README.md#api) · [Audiovisual](docs/README.md#audiovisual) · [Biology](docs/README.md#biology) · [Calendar](docs/README.md#calendar) · [Commerce](docs/README.md#commerce) · [Construction](docs/README.md#construction) · [Education](docs/README.md#education) · [Finance](docs/README.md#finance) · [Genealogy](docs/README.md#genealogy) · [Geography](docs/README.md#geography) · [Government](docs/README.md#government) · [Health](docs/README.md#health) · [Heritage](docs/README.md#heritage) · [IAM](docs/README.md#iam) · [Industry](docs/README.md#industry) · [IoT](docs/README.md#iot) · [Law](docs/README.md#law) · [Messaging](docs/README.md#messaging) · [Meta](docs/README.md#meta) · [Music](docs/README.md#music) · [Observability](docs/README.md#observability) · [People](docs/README.md#people) · [Publishing](docs/README.md#publishing) · [Research](docs/README.md#research) · [Security](docs/README.md#security) · [Social](docs/README.md#social) · [Software](docs/README.md#software) · [Syndication](docs/README.md#syndication) · [Transport](docs/README.md#transport) · [Web](docs/README.md#web)
 
 </details>
 
